@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidyashree Weds Prasad</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Georgia, serif;
+    background:linear-gradient(135deg,#fff5e6,#ffe4e1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    background:white;
+    max-width:700px;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#b22222;
+    font-size:40px;
+}
+
+h2{
+    color:#8b0000;
+}
+
+button{
+    background:#b22222;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+#msg{
+    margin-top:20px;
+    font-size:18px;
+    color:#8b0000;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>💐 Wedding Invitation 💐</h2>
+
+    <h1>Vidyashree ❤️ Prasad</h1>
+
+    <p>Together with our families,<br>
+    we invite you to celebrate our special day.</p>
+
+    <p><strong>Date:</strong> Coming Soon</p>
+    <p><strong>Venue:</strong> Coming Soon</p>
+
+    <button onclick="showMessage()">View Blessings</button>
+
+    <div id="msg"></div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById('msg').innerHTML =
+    "🙏 Thank you for your love and blessings. We look forward to celebrating with you. 🙏";
+}
+</script>
+
+</body>
+</html>
