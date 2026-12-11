@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="kn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1e0811">
-<title>Vidyashree & Prasad | Engagement Moments</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#14050b">
+<title>ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್ | ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -17,12 +17,11 @@
   --wine-rich: #421124;
   --champagne: #ebd3a3;
   --gold: #c99e56;
-  --gold-glow: rgba(201, 158, 86, 0.28);
   --ivory: #fbf7f0;
   --ivory-soft: #f3eadb;
   --text-dark: #2c1e18;
   --text-muted: #6e5c54;
-  --glass-dark: rgba(24, 6, 14, 0.72);
+  --glass-dark: rgba(24, 6, 14, 0.78);
   --glass-border: rgba(235, 211, 163, 0.25);
 }
 
@@ -34,42 +33,49 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #0b0206;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Noto Sans Kannada', sans-serif;
   background-color: var(--ivory);
   color: var(--text-dark);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  /* STRICT MOBILE VIEW CONTAINER */
+  max-width: 460px;
+  min-height: 100vh;
+  margin: 0 auto;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+  position: relative;
 }
 
-/* AMBIENT FLOATING NAVIGATION */
+/* AMBIENT FLOATING HEADER (CENTERED BRAND ONLY) */
 .topbar {
   position: fixed;
-  top: 18px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(92%, 1120px);
+  width: calc(100% - 28px);
+  max-width: 432px;
   z-index: 100;
-  padding: 12px 24px;
+  padding: 10px 18px;
   background: var(--glass-dark);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
   border-radius: 999px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  transition: all 0.4s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .brand {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   color: var(--ivory);
   display: flex;
   align-items: center;
@@ -78,51 +84,20 @@ body {
 
 .brand span {
   color: var(--champagne);
-  font-style: italic;
 }
 
-.controls {
-  display: flex;
-  gap: 10px;
-}
-
-.control-btn {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--champagne);
-  border: 1px solid rgba(235, 211, 163, 0.35);
-  border-radius: 999px;
-  padding: 8px 16px;
-  cursor: pointer;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.control-btn:hover {
-  background: var(--champagne);
-  color: var(--bg-dark);
-  box-shadow: 0 0 20px var(--gold-glow);
-  transform: translateY(-1px);
-}
-
-/* EDITORIAL HERO */
+/* MOBILE EDITORIAL HERO */
 .hero {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 130px 24px 80px;
+  padding: 96px 20px 60px;
   color: var(--ivory);
   background:
-    radial-gradient(circle at 50% 35%, rgba(66, 17, 36, 0.35), rgba(20, 5, 11, 0.92)),
-    linear-gradient(to bottom, rgba(20, 5, 11, 0.4), rgba(20, 5, 11, 0.96)),
+    radial-gradient(circle at 50% 35%, rgba(66, 17, 36, 0.38), rgba(20, 5, 11, 0.92)),
+    linear-gradient(to bottom, rgba(20, 5, 11, 0.45), rgba(20, 5, 11, 0.96)),
     url("assets/images/Vidya1.JPG") center/cover no-repeat;
   position: relative;
   overflow: hidden;
@@ -131,74 +106,69 @@ body {
 .hero::before {
   content: "";
   position: absolute;
-  inset: 22px;
+  inset: 12px;
   border: 1px solid rgba(235, 211, 163, 0.22);
-  border-radius: 28px;
+  border-radius: 22px;
   pointer-events: none;
 }
 
 .hero-content {
-  max-width: 860px;
+  width: 100%;
   position: relative;
   z-index: 2;
-  animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 20px;
+  gap: 8px;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(235, 211, 163, 0.1);
+  background: rgba(235, 211, 163, 0.12);
   border: 1px solid rgba(235, 211, 163, 0.3);
   backdrop-filter: blur(8px);
   color: var(--champagne);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 3.5px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
 }
 
 .hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(54px, 9.5vw, 112px);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -1px;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.25;
   color: #fffaf0;
-  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .hero h1 .ampersand {
   display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 0.48em;
+  font-size: 24px;
   color: var(--champagne);
-  margin: 8px 0;
+  margin: 6px 0;
   font-weight: 400;
 }
 
 .hero-subtitle {
-  max-width: 540px;
-  margin: 28px auto 0;
-  font-size: 15px;
+  margin: 22px auto 0;
+  font-size: 14px;
   font-weight: 300;
-  line-height: 1.85;
-  color: rgba(251, 247, 240, 0.82);
-  letter-spacing: 0.4px;
+  line-height: 1.9;
+  color: rgba(251, 247, 240, 0.85);
 }
 
 .hero-meta-card {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 24px;
-  margin-top: 40px;
-  padding: 16px 32px;
+  gap: 14px;
+  margin-top: 32px;
+  padding: 20px 24px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(235, 211, 163, 0.28);
   backdrop-filter: blur(14px);
 }
@@ -209,86 +179,79 @@ body {
 
 .meta-label {
   display: block;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 2.5px;
+  font-size: 11px;
+  letter-spacing: 1px;
   color: var(--gold);
   margin-bottom: 4px;
 }
 
 .meta-value {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 18px;
   font-weight: 600;
   color: var(--ivory);
-  letter-spacing: 0.5px;
 }
 
 .meta-divider {
-  width: 1px;
-  height: 32px;
+  width: 56px;
+  height: 1px;
   background: rgba(235, 211, 163, 0.25);
 }
 
-/* SHARED SECTION STYLES */
+/* SHARED MOBILE SECTION STYLES */
 .section {
-  max-width: 1140px;
-  margin: auto;
-  padding: 105px 24px;
+  width: 100%;
+  padding: 68px 20px;
   text-align: center;
 }
 
 .section-eyebrow {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+  letter-spacing: 1.5px;
   color: var(--gold);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .section h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(38px, 5.5vw, 62px);
-  font-weight: 500;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 30px;
+  font-weight: 600;
   color: var(--wine-deep);
-  line-height: 1.1;
+  line-height: 1.3;
 }
 
 .gold-line {
-  width: 60px;
+  width: 54px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  margin: 22px auto;
+  margin: 18px auto;
 }
 
 .story-copy {
-  max-width: 680px;
   margin: 0 auto;
-  font-size: 15.5px;
-  font-weight: 300;
+  font-size: 14.5px;
+  font-weight: 400;
   line-height: 1.95;
   color: var(--text-muted);
 }
 
-/* BENTO HIGHLIGHTS GRID */
+/* MOBILE SINGLE-COLUMN BENTO CARDS */
 .bento-grid {
-  max-width: 960px;
-  margin: 56px auto 0;
+  margin: 36px auto 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
 .bento-card {
   background: #ffffff;
-  border: 1px solid rgba(201, 158, 86, 0.22);
-  border-radius: 24px;
-  padding: 34px 22px;
+  border: 1px solid rgba(201, 158, 86, 0.24);
+  border-radius: 22px;
+  padding: 26px 20px;
   text-align: center;
-  box-shadow: 0 18px 40px rgba(36, 9, 20, 0.04);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  box-shadow: 0 14px 32px rgba(36, 9, 20, 0.05);
   position: relative;
   overflow: hidden;
 }
@@ -301,44 +264,32 @@ body {
   right: 0;
   height: 3px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.bento-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 50px rgba(36, 9, 20, 0.09);
-}
-
-.bento-card:hover::before {
-  opacity: 1;
 }
 
 .bento-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 18px;
-  border-radius: 16px;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
   background: var(--ivory-soft);
   color: var(--wine-rich);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 19px;
 }
 
 .bento-label {
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   color: var(--gold);
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .bento-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 21px;
   font-weight: 600;
   color: var(--wine-deep);
   margin-bottom: 6px;
@@ -347,10 +298,10 @@ body {
 .bento-card p {
   font-size: 13.5px;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-/* CINEMATIC GALLERY SHOWCASE */
+/* CINEMATIC MOBILE GALLERY */
 .gallery-wrapper {
   background: var(--bg-dark);
   color: var(--ivory);
@@ -358,40 +309,27 @@ body {
   overflow: hidden;
 }
 
-.gallery-wrapper::before {
-  content: "";
-  position: absolute;
-  top: -150px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 700px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(201, 158, 86, 0.14), transparent 70%);
-  pointer-events: none;
-}
-
 .gallery-wrapper h2 {
   color: var(--ivory);
 }
 
 .gallery-wrapper .story-copy {
-  color: rgba(251, 247, 240, 0.68);
+  color: rgba(251, 247, 240, 0.72);
 }
 
 .gallery-container {
-  max-width: 960px;
-  margin: 48px auto 0;
+  margin: 34px auto 0;
 }
 
 .slideshow {
   position: relative;
   width: 100%;
-  height: 600px;
-  border-radius: 28px;
+  height: 460px;
+  border-radius: 22px;
   overflow: hidden;
   border: 1px solid rgba(235, 211, 163, 0.25);
   background: #1c0810;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
 }
 
 .slide {
@@ -399,7 +337,7 @@ body {
   inset: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .slide.active {
@@ -413,7 +351,7 @@ body {
   object-fit: cover;
   display: block;
   transform: scale(1.04);
-  transition: transform 6s ease-out;
+  transition: transform 5s ease-out;
 }
 
 .slide.active img {
@@ -423,70 +361,63 @@ body {
 .slide-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(16, 4, 9, 0.88) 0%, rgba(16, 4, 9, 0.15) 45%, transparent 100%);
+  background: linear-gradient(to top, rgba(16, 4, 9, 0.9) 0%, rgba(16, 4, 9, 0.15) 48%, transparent 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 36px 40px;
+  padding: 24px 20px;
   text-align: left;
 }
 
 .slide-tag {
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 1.5px;
   color: var(--champagne);
   margin-bottom: 6px;
 }
 
 .slide-caption {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 40px);
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 24px;
   font-weight: 500;
   color: #ffffff;
+  line-height: 1.35;
 }
 
 .gallery-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 420px;
-  margin: 28px auto 0;
-  padding: 10px 18px;
+  margin: 22px auto 0;
+  padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(235, 211, 163, 0.2);
 }
 
 .arrow {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(235, 211, 163, 0.35);
   background: transparent;
   color: var(--champagne);
-  font-size: 20px;
+  font-size: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.arrow:hover {
-  background: var(--champagne);
-  color: var(--bg-dark);
 }
 
 .dots {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border: 0;
   border-radius: 999px;
   background: rgba(235, 211, 163, 0.3);
@@ -495,7 +426,7 @@ body {
 }
 
 .dot.active {
-  width: 26px;
+  width: 22px;
   background: var(--champagne);
 }
 
@@ -504,44 +435,43 @@ body {
   position: relative;
   background: linear-gradient(145deg, var(--wine-deep), var(--wine-rich));
   color: var(--ivory);
-  border-radius: 32px;
-  padding: 76px 32px;
+  border-radius: 26px;
+  padding: 50px 22px;
   overflow: hidden;
-  box-shadow: 0 28px 65px rgba(36, 9, 20, 0.18);
+  box-shadow: 0 22px 50px rgba(36, 9, 20, 0.18);
   border: 1px solid rgba(235, 211, 163, 0.25);
 }
 
 .gratitude-card::after {
   content: "";
   position: absolute;
-  inset: 14px;
+  inset: 10px;
   border: 1px solid rgba(235, 211, 163, 0.18);
-  border-radius: 22px;
+  border-radius: 18px;
   pointer-events: none;
 }
 
 .gratitude-card h2 {
   color: var(--champagne);
+  font-size: 26px;
   position: relative;
   z-index: 1;
 }
 
 .gratitude-card p {
-  max-width: 620px;
-  margin: 22px auto 0;
-  font-size: 15.5px;
+  margin: 18px auto 0;
+  font-size: 14px;
   font-weight: 300;
   line-height: 1.95;
-  color: rgba(251, 247, 240, 0.86);
+  color: rgba(251, 247, 240, 0.88);
   position: relative;
   z-index: 1;
 }
 
 .signature {
-  margin-top: 32px !important;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px !important;
-  font-style: italic;
+  margin-top: 26px !important;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 20px !important;
   color: var(--champagne) !important;
 }
 
@@ -549,31 +479,30 @@ body {
 footer {
   background: #110409;
   color: var(--champagne);
-  padding: 64px 20px 80px;
+  padding: 48px 20px 64px;
   text-align: center;
   border-top: 1px solid rgba(235, 211, 163, 0.15);
 }
 
 footer h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 42px;
-  font-weight: 400;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 28px;
+  font-weight: 500;
   color: var(--ivory);
-  margin: 12px 0;
+  margin: 10px 0;
 }
 
 footer p {
   font-size: 13px;
   font-weight: 300;
-  letter-spacing: 1px;
-  color: rgba(235, 211, 163, 0.65);
+  color: rgba(235, 211, 163, 0.7);
 }
 
 /* ANIMATION & REVEAL */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -583,75 +512,13 @@ footer p {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .bento-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 650px) {
-  .topbar {
-    top: 12px;
-    padding: 10px 16px;
-  }
-
-  .brand {
-    font-size: 18px;
-  }
-
-  .control-btn {
-    padding: 7px 11px;
-    font-size: 10px;
-    letter-spacing: 0.5px;
-  }
-
-  .hero::before {
-    inset: 12px;
-    border-radius: 20px;
-  }
-
-  .hero-meta-card {
-    flex-direction: column;
-    gap: 14px;
-    padding: 18px 28px;
-  }
-
-  .meta-divider {
-    width: 48px;
-    height: 1px;
-  }
-
-  .section {
-    padding: 75px 18px;
-  }
-
-  .bento-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .slideshow {
-    height: 440px;
-    border-radius: 20px;
-  }
-
-  .slide-overlay {
-    padding: 24px 22px;
-  }
-
-  .gratitude-card {
-    padding: 56px 22px;
-  }
 }
 </style>
 </head>
@@ -659,15 +526,11 @@ footer p {
 <body>
 
 <header class="topbar">
-  <div class="brand">Vidyashree <span>&amp;</span> Prasad</div>
-  <div class="controls">
-    <button class="control-btn" id="scrollBtn">Ⅱ Pause Scroll</button>
-    <button class="control-btn" id="musicBtn">♫ Play Music</button>
-  </div>
+  <div class="brand">ವಿದ್ಯಾಶ್ರೀ <span>&amp;</span> ಪ್ರಸಾದ್</div>
 </header>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="weddingSong" loop preload="auto">
+<audio id="weddingSong" autoplay loop playsinline preload="auto">
   <source src="assets/music/Naa%20Ninage%20Kavalugaara.mp3" type="audio/mpeg">
 </audio>
 
@@ -676,33 +539,33 @@ footer p {
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
-    <div class="badge-pill">✦ Engagement Moments ✦</div>
+    <div class="badge-pill">✦ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು ✦</div>
 
     <h1>
-      Vidyashree
+      ವಿದ್ಯಾಶ್ರೀ
       <span class="ampersand">&amp;</span>
-      Prasad
+      ಪ್ರಸಾದ್
     </h1>
 
     <p class="hero-subtitle">
-      Two hearts, one promise, and the start of forever.<br>
-      Reliving the cherished moments from the day we said yes.
+      ಎರಡು ಹೃದಯಗಳು, ಒಂದು ಭರವಸೆ, ಮತ್ತು ಶಾಶ್ವತ ಪ್ರೀತಿಯ ಆರಂಭ.<br>
+      ನಾವು ಒಪ್ಪಿಗೆ ಸೂಚಿಸಿದ ಆ ಸುಂದರ ದಿನದ ಮಧುರ ನೆನಪುಗಳು.
     </p>
 
     <div class="hero-meta-card">
       <div class="meta-item">
-        <span class="meta-label">The Promise</span>
-        <span class="meta-value">Engaged</span>
+        <span class="meta-label">ಶುಭ ಬಂಧ</span>
+        <span class="meta-value">ನಿಶ್ಚಿತಾರ್ಥ ಸಂಪನ್ನ</span>
       </div>
       <div class="meta-divider"></div>
       <div class="meta-item">
-        <span class="meta-label">Celebration Date</span>
-        <span class="meta-value">15 February 2027</span>
+        <span class="meta-label">ಶುಭ ದಿನಾಂಕ</span>
+        <span class="meta-value">15 ಫೆಬ್ರವರಿ 2027</span>
       </div>
       <div class="meta-divider"></div>
       <div class="meta-item">
-        <span class="meta-label">Auspicious Hour</span>
-        <span class="meta-value">9:45 AM – 10:45 AM</span>
+        <span class="meta-label">ಶುಭ ಮುಹೂರ್ತ</span>
+        <span class="meta-value">ಬೆಳಿಗ್ಗೆ 9:45 – 10:45</span>
       </div>
     </div>
   </div>
@@ -710,45 +573,45 @@ footer p {
 
 <!-- OUR ENGAGEMENT STORY -->
 <section class="section reveal">
-  <span class="section-eyebrow">The Beginning of Forever</span>
-  <h2>Our Engagement Moments</h2>
+  <span class="section-eyebrow">ಶಾಶ್ವತ ಬಂಧದ ಆರಂಭ</span>
+  <h2>ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು</h2>
   <div class="gold-line"></div>
 
   <p class="story-copy">
-    Surrounded by the warmth of our families and the blessings of our elders,
-    we exchanged rings and promises for a lifetime together. Every smile,
-    every glance, and every shared laugh captured the magic of a new chapter
-    unfolding between us.
+    ನಮ್ಮ ಕುಟುಂಬದವರ ಪ್ರೀತಿ ಹಾಗೂ ಹಿರಿಯರ ಆಶೀರ್ವಾದದ ನಡುವೆ,
+    ನಾವು ಉಂಗುರಗಳನ್ನು ಬದಲಾಯಿಸಿಕೊಂಡು ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿರುವ
+    ಭರವಸೆಯನ್ನು ನೀಡಿದೆವು. ಪ್ರತಿಯೊಂದು ನಗು, ಪ್ರತಿಯೊಂದು ನೋಟ ಮತ್ತು
+    ಪ್ರತಿಯೊಂದು ಸಂತಸದ ಕ್ಷಣವೂ ನಮ್ಮ ಹೊಸ ಪಯಣದ ಸವಿ ನೆನಪಾಗಿದೆ.
   </p>
 
   <!-- BENTO MILESTONE CARDS -->
   <div class="bento-grid">
     <div class="bento-card">
       <div class="bento-icon">💍</div>
-      <div class="bento-label">The Couple</div>
-      <h3>Vidyashree &amp; Prasad</h3>
-      <p>Two souls united in love and lifelong companionship.</p>
+      <div class="bento-label">ನವ ಜೋಡಿ</div>
+      <h3>ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್</h3>
+      <p>ಪ್ರೀತಿ ಮತ್ತು ಜೀವನಪರ್ಯಂತದ ಒಡನಾಟದಲ್ಲಿ ಒಂದಾದ ಎರಡು ಜೀವಗಳು.</p>
     </div>
 
     <div class="bento-card">
       <div class="bento-icon">✦</div>
-      <div class="bento-label">Milestone</div>
-      <h3>Ring Exchange</h3>
-      <p>A sacred promise sealed with joy and family blessings.</p>
+      <div class="bento-label">ಮಧುರ ಘಟ್ಟ</div>
+      <h3>ಉಂಗುರ ಬದಲಾವಣೆ</h3>
+      <p>ಕುಟುಂಬದವರ ಆಶೀರ್ವಾದ ಮತ್ತು ಸಂಭ್ರಮದೊಂದಿಗೆ ಬೆಸೆದ ಪವಿತ್ರ ಬಂಧ.</p>
     </div>
 
     <div class="bento-card">
       <div class="bento-icon">◷</div>
-      <div class="bento-label">Date &amp; Time</div>
-      <h3>15 Feb 2027</h3>
-      <p>9:45 AM – 10:45 AM Auspicious Muhurtham</p>
+      <div class="bento-label">ದಿನಾಂಕ &amp; ಸಮಯ</div>
+      <h3>15 ಫೆಬ್ರವರಿ 2027</h3>
+      <p>ಬೆಳಿಗ್ಗೆ 9:45 – 10:45 ಶುಭ ಮುಹೂರ್ತ</p>
     </div>
 
     <div class="bento-card">
       <div class="bento-icon">❦</div>
-      <div class="bento-label">Next Chapter</div>
-      <h3>Forever Ahead</h3>
-      <p>Counting down the days to our next grand celebration.</p>
+      <div class="bento-label">ಮುಂದಿನ ಅಧ್ಯಾಯ</div>
+      <h3>ಸುಂದರ ಭವಿಷ್ಯ</h3>
+      <p>ನಮ್ಮ ಮುಂದಿನ ಸಂಭ್ರಮದ ಕ್ಷಣಗಳಿಗಾಗಿ ಕಾತುರದಿಂದ ಕಾಯುತ್ತಿದ್ದೇವೆ.</p>
     </div>
   </div>
 </section>
@@ -756,71 +619,71 @@ footer p {
 <!-- CINEMATIC PHOTO SLIDESHOW -->
 <section class="gallery-wrapper">
   <div class="section reveal" id="gallery">
-    <span class="section-eyebrow">Captured Keepsakes</span>
-    <h2>Frames of Love &amp; Laughter</h2>
+    <span class="section-eyebrow">ಮಧುರ ನೆನಪುಗಳು</span>
+    <h2>ಪ್ರೀತಿ ಮತ್ತು ನಗುವಿನ ಚಿತ್ರಗಳು</h2>
     <div class="gold-line"></div>
 
     <p class="story-copy">
-      Timeless snapshots from our engagement celebration—moments we will hold close forever.
+      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭದ ಅವಿಸ್ಮರಣೀಯ ಕ್ಷಣಗಳು — ಎಂದೆಂದಿಗೂ ಹೃದಯದಲ್ಲಿ ಉಳಿಯುವ ನೆನಪುಗಳು.
     </p>
 
     <div class="gallery-container">
       <div class="slideshow">
 
         <div class="slide active">
-          <img src="assets/images/Vidya1.JPG" alt="Vidyashree and Prasad engagement moment 1">
+          <img src="assets/images/Vidya1.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 1">
           <div class="slide-overlay">
-            <span class="slide-tag">Chapter 01</span>
-            <div class="slide-caption">Where Forever Begins</div>
+            <span class="slide-tag">ಅಧ್ಯಾಯ 01</span>
+            <div class="slide-caption">ಶಾಶ್ವತ ಪಯಣದ ಆರಂಭ</div>
           </div>
         </div>
 
         <div class="slide">
-          <img src="assets/images/Vidya2.JPG" alt="Vidyashree and Prasad engagement moment 2">
+          <img src="assets/images/Vidya2.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 2">
           <div class="slide-overlay">
-            <span class="slide-tag">Chapter 02</span>
-            <div class="slide-caption">Two Hearts, One Promise</div>
+            <span class="slide-tag">ಅಧ್ಯಾಯ 02</span>
+            <div class="slide-caption">ಎರಡು ಹೃದಯಗಳು, ಒಂದೇ ಭರವಸೆ</div>
           </div>
         </div>
 
         <div class="slide">
-          <img src="assets/images/Vidya3.JPG" alt="Vidyashree and Prasad engagement moment 3">
+          <img src="assets/images/Vidya3.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 3">
           <div class="slide-overlay">
-            <span class="slide-tag">Chapter 03</span>
-            <div class="slide-caption">Written in the Stars</div>
+            <span class="slide-tag">ಅಧ್ಯಾಯ 03</span>
+            <div class="slide-caption">ವಿಧಿ ಬರೆದ ಸುಂದರ ಬಂಧ</div>
           </div>
         </div>
 
         <div class="slide">
-          <img src="assets/images/Vidya4.JPG" alt="Vidyashree and Prasad engagement moment 4">
+          <img src="assets/images/Vidya4.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 4">
           <div class="slide-overlay">
-            <span class="slide-tag">Chapter 04</span>
-            <div class="slide-caption">Golden Smiles &amp; Blessings</div>
+            <span class="slide-tag">ಅಧ್ಯಾಯ 04</span>
+            <div class="slide-caption">ಸಂತಸದ ನಗು ಮತ್ತು ಆಶೀರ್ವಾದಗಳು</div>
           </div>
         </div>
 
         <div class="slide">
-          <img src="assets/images/Vidya5.JPG" alt="Vidyashree and Prasad engagement moment 5">
+          <img src="assets/images/Vidya5.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 5">
           <div class="slide-overlay">
-            <span class="slide-tag">Chapter 05</span>
-            <div class="slide-caption">Purest Happiness</div>
+            <span class="slide-tag">ಅಧ್ಯಾಯ 05</span>
+            <div class="slide-caption">ಪರಿಶುದ್ಧ ಆನಂದ</div>
           </div>
         </div>
 
         <div class="slide">
-          <img src="assets/images/Vidya6.JPG" alt="Vidyashree and Prasad engagement moment 6">
+          <img src="assets/images/Vidya6.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 6">
           <div class="slide-overlay">
-            <span class="slide-tag">Chapter 06</span>
-            <div class="slide-caption">To a Lifetime Together</div>
+            <span class="slide-tag">ಅಧ್ಯಾಯ 06</span>
+            <div class="slide-caption">ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿ</div>
           </div>
         </div>
 
       </div>
 
       <div class="gallery-controls">
-        <button class="arrow" id="prevSlide" aria-label="Previous photo">‹</button>
+        <button class="arrow" id="prevSlide" aria-label="ಹಿಂದಿನ ಚಿತ್ರ">‹</button>
         <div class="dots" id="dots"></div>
-        <button class="arrow" id="nextSlide" aria-label="Next photo">›</button>
+        <button class="arrow" id="nextSlide" aria-label="ಮುಂದಿನ ಚಿತ್ರ">›</button>
       </div>
     </div>
   </div>
@@ -829,18 +692,18 @@ footer p {
 <!-- GRATITUDE & BLESSINGS -->
 <section class="section reveal">
   <div class="gratitude-card">
-    <span class="section-eyebrow">With Grateful Hearts</span>
-    <h2>Thank You for Your Blessings</h2>
+    <span class="section-eyebrow">ಕೃತಜ್ಞತಾ ಪೂರ್ವಕವಾಗಿ</span>
+    <h2>ನಿಮ್ಮ ಆಶೀರ್ವಾದಗಳಿಗೆ ಧನ್ಯವಾದಗಳು</h2>
     <div class="gold-line"></div>
 
     <p>
-      Our engagement was made infinitely more special by the love, warmth,
-      and presence of our family and dearest friends. Thank you for celebrating
-      this milestone with us and showering us with your heartfelt wishes.
+      ನಮ್ಮ ಕುಟುಂಬಸ್ಥರು ಮತ್ತು ಆತ್ಮೀಯ ಸ್ನೇಹಿತರ ಪ್ರೀತಿ, ಹಾರೈಕೆ ಹಾಗೂ ಉಪಸ್ಥಿತಿಯಿಂದ
+      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥವು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಯಿತು. ಈ ಸುಂದರ ಕ್ಷಣದಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ
+      ಭಾಗಿಯಾಗಿ ಆಶೀರ್ವದಿಸಿದ ನಿಮಗೆಲ್ಲರಿಗೂ ಹೃತ್ಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು.
     </p>
 
     <p class="signature">
-      Forever grateful, Vidyashree &amp; Prasad
+      ಪ್ರೀತಿ ಮತ್ತು ಕೃತಜ್ಞತೆಗಳೊಂದಿಗೆ, ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್
     </p>
   </div>
 </section>
@@ -848,9 +711,9 @@ footer p {
 </main>
 
 <footer>
-  <span class="section-eyebrow">Engagement Keepsake</span>
-  <h2>Vidyashree &amp; Prasad</h2>
-  <p>Two souls, one journey • Captured with love</p>
+  <span class="section-eyebrow">ನಿಶ್ಚಿತಾರ್ಥದ ಸವಿ ನೆನಪು</span>
+  <h2>ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್</h2>
+  <p>ಎರಡು ಜೀವಗಳು, ಒಂದೇ ಪಯಣ • ಪ್ರೀತಿಯಿಂದ ಸೆರೆಹಿಡಿದ ಕ್ಷಣಗಳು</p>
 </footer>
 
 <script>
@@ -864,7 +727,7 @@ const revealObserver = new IntersectionObserver((entries) => {
       entry.target.classList.add("visible");
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 
 revealElements.forEach((el) => revealObserver.observe(el));
 
@@ -881,7 +744,7 @@ slides.forEach((slide, index) => {
   const dot = document.createElement("button");
   dot.className = "dot" + (index === 0 ? " active" : "");
   dot.type = "button";
-  dot.setAttribute("aria-label", "Show photo " + (index + 1));
+  dot.setAttribute("aria-label", "ಚಿತ್ರ " + (index + 1));
 
   dot.addEventListener("click", () => showSlide(index));
   dotsContainer.appendChild(dot);
@@ -916,7 +779,7 @@ function restartGallery() {
     dots.forEach((dot, i) => {
       dot.classList.toggle("active", i === currentSlide);
     });
-  }, 4500);
+  }, 3800);
 }
 
 document.getElementById("prevSlide").addEventListener("click", () => {
@@ -930,13 +793,11 @@ document.getElementById("nextSlide").addEventListener("click", () => {
 restartGallery();
 
 // ----------------------------------
-// AUTOMATIC PAGE SCROLL
+// AUTOMATIC PAGE SCROLL (FASTER SPEED)
 // ----------------------------------
-const scrollBtn = document.getElementById("scrollBtn");
-
 let autoScroll = true;
 let lastTime = 0;
-const scrollSpeed = 24;
+const scrollSpeed = 68; // Increased speed (pixels per second)
 
 function scrollStep(timestamp) {
   if (!autoScroll) return;
@@ -949,8 +810,7 @@ function scrollStep(timestamp) {
     document.documentElement.scrollHeight - window.innerHeight;
 
   if (window.scrollY >= maxScroll - 2) {
-    stopScroll();
-    scrollBtn.textContent = "↑ Restart Scroll";
+    autoScroll = false;
     return;
   }
 
@@ -961,76 +821,41 @@ function scrollStep(timestamp) {
 function startScroll() {
   autoScroll = true;
   lastTime = 0;
-  scrollBtn.textContent = "Ⅱ Pause Scroll";
   requestAnimationFrame(scrollStep);
 }
 
-function stopScroll() {
-  autoScroll = false;
-  lastTime = 0;
-  scrollBtn.textContent = "↓ Resume Scroll";
-}
-
-scrollBtn.addEventListener("click", () => {
-  if (autoScroll) {
-    stopScroll();
-  } else {
-    if (window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 5) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(startScroll, 700);
-    } else {
-      startScroll();
-    }
-  }
-});
-
+// Pause auto-scroll if the user manually touches or scrolls
 window.addEventListener("wheel", () => {
-  if (autoScroll) stopScroll();
+  autoScroll = false;
 }, { passive: true });
 
-window.addEventListener("touchstart", () => {
-  if (autoScroll) stopScroll();
+window.addEventListener("touchmove", () => {
+  autoScroll = false;
 }, { passive: true });
-
-window.addEventListener("keydown", (event) => {
-  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)) {
-    if (autoScroll) stopScroll();
-  }
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && autoScroll) stopScroll();
-});
 
 window.addEventListener("load", () => {
-  setTimeout(startScroll, 1200);
+  setTimeout(startScroll, 600);
 });
 
 // ----------------------------------
-// BACKGROUND MUSIC
+// AUTOMATIC BACKGROUND MUSIC
 // ----------------------------------
 const song = document.getElementById("weddingSong");
-const musicBtn = document.getElementById("musicBtn");
 
-async function playSong() {
-  try {
-    await song.play();
-    musicBtn.textContent = "♫ Music ON";
-  } catch (error) {
-    musicBtn.textContent = "♫ Play Music";
-  }
+function tryPlaySong() {
+  if (!song.paused) return;
+  song.play().catch(() => {
+    // Mobile browsers may block unmuted audio until first screen touch/interaction
+  });
 }
 
-musicBtn.addEventListener("click", async () => {
-  if (song.paused) {
-    await playSong();
-  } else {
-    song.pause();
-    musicBtn.textContent = "♫ Music OFF";
-  }
-});
+window.addEventListener("DOMContentLoaded", tryPlaySong);
+window.addEventListener("load", tryPlaySong);
 
-window.addEventListener("load", playSong);
+// Automatically unlock audio on any first tap, touch, or scroll interaction
+["touchstart", "click", "scroll", "keydown"].forEach((evt) => {
+  window.addEventListener(evt, tryPlaySong, { once: true, passive: true });
+});
 </script>
 </body>
 </html>
