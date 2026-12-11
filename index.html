@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#14050b">
+<meta name="theme-color" content="#f7efe2">
 <title>ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್ | ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,15 +12,17 @@
 
 <style>
 :root {
-  --bg-dark: #14050b;
-  --wine-deep: #240914;
-  --wine-rich: #421124;
+  --wine-deep: #4a1226;
+  --wine-rich: #6b1d38;
   --champagne: #ebd3a3;
-  --gold: #c99e56;
-  --ivory: #fbf7f0;
-  --glass-dark: rgba(20, 5, 11, 0.72);
-  --glass-card: rgba(24, 6, 14, 0.62);
-  --glass-border: rgba(235, 211, 163, 0.28);
+  --gold: #b8873d;
+  --gold-bright: #d4a656;
+  --ivory: #fffdf9;
+  --text-dark: #2c161e;
+  --text-muted: #5e3e49;
+  --glass-light: rgba(255, 251, 244, 0.76);
+  --glass-card: rgba(255, 252, 247, 0.80);
+  --glass-border: rgba(184, 135, 61, 0.35);
 }
 
 * {
@@ -30,23 +32,23 @@
 }
 
 html {
-  background-color: #0b0206;
+  background-color: #efe4d2;
 }
 
 body {
   font-family: 'Noto Sans Kannada', sans-serif;
   background-color: transparent;
-  color: var(--ivory);
+  color: var(--text-dark);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   max-width: 460px;
   min-height: 100vh;
   margin: 0 auto;
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 60px rgba(74, 18, 38, 0.22);
   position: relative;
 }
 
-/* FIXED BLURRED 1ST PHOTO BACKGROUND (TEXT SCROLLS OVER THIS) */
+/* FIXED LIGHT-BLURRED 1ST PHOTO BACKGROUND */
 .fixed-bg-layer {
   position: fixed;
   top: 0;
@@ -57,15 +59,16 @@ body {
   height: 100vh;
   z-index: -2;
   overflow: hidden;
-  background: #14050b;
+  background: #f5ead8;
 }
 
 .fixed-bg-layer img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(11px) brightness(0.62);
-  transform: scale(1.08);
+  /* Light soft blur without darkening the photo */
+  filter: blur(5px) brightness(0.96) saturate(1.06);
+  transform: scale(1.04);
   display: block;
 }
 
@@ -78,33 +81,33 @@ body {
   max-width: 460px;
   height: 100vh;
   z-index: -1;
+  /* Luminous light champagne/ivory veil so photo remains bright & visible */
   background: linear-gradient(
     to bottom,
-    rgba(24, 6, 14, 0.58) 0%,
-    rgba(36, 9, 20, 0.68) 50%,
-    rgba(16, 4, 9, 0.82) 100%
+    rgba(255, 250, 242, 0.42) 0%,
+    rgba(253, 245, 232, 0.50) 50%,
+    rgba(249, 238, 221, 0.58) 100%
   );
   pointer-events: none;
 }
 
-/* FIRST PAGE / WELCOME OVERLAY WITH BOTH BUTTONS */
+/* FIRST PAGE / WELCOME OVERLAY (WAITS UNTIL BUTTON IS CLICKED) */
 .welcome-overlay {
   position: fixed;
   inset: 0;
   max-width: 460px;
   margin: 0 auto;
   z-index: 999;
-  background: rgba(18, 4, 10, 0.45);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(255, 249, 240, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 22px;
-  color: var(--ivory);
-  transition: opacity 0.55s ease, visibility 0.55s ease;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 
 .welcome-overlay.hidden {
@@ -114,35 +117,40 @@ body {
 }
 
 .welcome-box {
-  border: 1px solid rgba(235, 211, 163, 0.35);
-  border-radius: 26px;
-  padding: 36px 20px;
-  background: rgba(20, 5, 11, 0.72);
+  position: relative;
+  border: 1.5px solid rgba(184, 135, 61, 0.48);
+  border-radius: 28px;
+  padding: 38px 20px;
+  background: rgba(255, 252, 247, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   width: 100%;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  box-shadow:
+    0 24px 55px rgba(74, 18, 38, 0.16),
+    inset 0 0 0 6px rgba(255, 252, 247, 0.5),
+    inset 0 0 0 7px rgba(184, 135, 61, 0.22);
 }
 
 .welcome-eyebrow {
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 1.5px;
-  color: var(--champagne);
+  color: var(--gold);
   margin-bottom: 12px;
 }
 
 .welcome-names {
   font-family: 'Noto Serif Kannada', serif;
   font-size: 32px;
-  font-weight: 600;
-  color: #fffaf0;
+  font-weight: 700;
+  color: var(--wine-deep);
   margin-bottom: 10px;
 }
 
 .welcome-sub {
   font-size: 13.5px;
-  color: rgba(251, 247, 240, 0.86);
-  margin-bottom: 24px;
+  color: var(--text-muted);
+  margin-bottom: 26px;
   line-height: 1.75;
 }
 
@@ -161,17 +169,17 @@ body {
   gap: 8px;
   width: 100%;
   max-width: 320px;
-  padding: 14px 20px;
+  padding: 15px 20px;
   border-radius: 999px;
-  border: 1px solid var(--champagne);
-  background: linear-gradient(135deg, #ebd3a3, #c99e56);
-  color: #14050b;
+  border: 1px solid rgba(235, 211, 163, 0.7);
+  background: linear-gradient(135deg, #5c1630 0%, #3d0d1f 100%);
+  color: #fff8eb;
   font-family: 'Noto Sans Kannada', sans-serif;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(201, 158, 86, 0.35);
+  box-shadow: 0 12px 28px rgba(74, 18, 38, 0.28);
   animation: pulseBtn 2s infinite;
 }
 
@@ -190,20 +198,20 @@ body {
   max-width: 300px;
   padding: 11px 18px;
   border-radius: 999px;
-  border: 1px dashed rgba(235, 211, 163, 0.38);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(235, 211, 163, 0.58);
+  border: 1px dashed rgba(184, 135, 61, 0.45);
+  background: rgba(255, 250, 240, 0.55);
+  color: rgba(94, 62, 73, 0.65);
   font-family: 'Noto Sans Kannada', sans-serif;
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.4px;
-  opacity: 0.52;
+  opacity: 0.55;
   cursor: not-allowed;
   user-select: none;
   pointer-events: none;
 }
 
-/* AMBIENT FLOATING HEADER */
+/* PREMIUM FLOATING HEADER */
 .topbar {
   position: fixed;
   top: 12px;
@@ -213,33 +221,33 @@ body {
   max-width: 432px;
   z-index: 100;
   padding: 10px 18px;
-  background: var(--glass-dark);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--glass-border);
+  background: rgba(255, 252, 247, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(184, 135, 61, 0.38);
   border-radius: 999px;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 26px rgba(74, 18, 38, 0.12);
 }
 
 .brand {
   font-family: 'Noto Serif Kannada', serif;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.4px;
-  color: var(--ivory);
+  color: var(--wine-deep);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .brand span {
-  color: var(--champagne);
+  color: var(--gold);
 }
 
-/* SCROLLING HERO OVER BLURRED BACKGROUND PHOTO */
+/* HERO SECTION SCROLLING OVER LIGHT-BLURRED PHOTO */
 .hero {
   display: flex;
   flex-direction: column;
@@ -247,7 +255,6 @@ body {
   align-items: center;
   text-align: center;
   padding: 82px 16px 44px;
-  color: var(--ivory);
   position: relative;
 }
 
@@ -261,27 +268,28 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 16px;
+  padding: 7px 18px;
   border-radius: 999px;
-  background: rgba(20, 5, 11, 0.62);
-  border: 1px solid rgba(235, 211, 163, 0.35);
+  background: rgba(255, 252, 247, 0.85);
+  border: 1px solid rgba(184, 135, 61, 0.42);
   backdrop-filter: blur(8px);
-  color: var(--champagne);
+  color: var(--wine-deep);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 1px;
   margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(74, 18, 38, 0.08);
 }
 
 /* FULL UNCROPPED HERO PHOTO IN MOBILE VIEW */
 .hero-photo-frame {
   width: 100%;
   margin: 0 auto 22px;
-  border-radius: 18px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(235, 211, 163, 0.4);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
-  background: rgba(20, 5, 11, 0.6);
+  border: 2px solid rgba(212, 166, 86, 0.65);
+  box-shadow: 0 18px 40px rgba(74, 18, 38, 0.22);
+  background: #fffdf9;
 }
 
 .hero-photo-frame img {
@@ -290,31 +298,39 @@ body {
   display: block;
 }
 
+.hero-title-panel {
+  background: var(--glass-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 24px 16px;
+  box-shadow: 0 14px 34px rgba(74, 18, 38, 0.1);
+}
+
 .hero h1 {
   font-family: 'Noto Serif Kannada', serif;
-  font-size: 38px;
-  font-weight: 600;
+  font-size: 36px;
+  font-weight: 700;
   line-height: 1.25;
-  color: #fffaf0;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+  color: var(--wine-deep);
 }
 
 .hero h1 .ampersand {
   display: block;
   font-size: 22px;
-  color: var(--champagne);
+  color: var(--gold);
   margin: 4px 0;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .hero-subtitle {
-  margin: 16px auto 0;
+  margin: 14px auto 0;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.85;
-  color: rgba(251, 247, 240, 0.92);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-  padding: 0 6px;
+  color: var(--text-muted);
+  padding: 0 4px;
 }
 
 .hero-meta-card {
@@ -322,13 +338,14 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 20px;
   padding: 18px 20px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--glass-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
+  box-shadow: 0 14px 34px rgba(74, 18, 38, 0.1);
 }
 
 .meta-item {
@@ -338,22 +355,23 @@ body {
 .meta-label {
   display: block;
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 1px;
-  color: var(--champagne);
+  color: var(--gold);
   margin-bottom: 3px;
 }
 
 .meta-value {
   font-family: 'Noto Serif Kannada', serif;
   font-size: 18px;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  color: var(--wine-deep);
 }
 
 .meta-divider {
-  width: 56px;
+  width: 60px;
   height: 1px;
-  background: rgba(235, 211, 163, 0.28);
+  background: rgba(184, 135, 61, 0.32);
 }
 
 .coming-soon-wrap {
@@ -362,12 +380,22 @@ body {
   justify-content: center;
 }
 
-/* TRANSLUCENT SECTIONS SCROLLING OVER BLURRED PHOTO */
+/* TRANSLUCENT SECTIONS SCROLLING OVER LIGHT-BLURRED PHOTO */
 .section {
   width: 100%;
-  padding: 52px 16px;
+  padding: 46px 16px;
   text-align: center;
   position: relative;
+}
+
+.section-header-glass {
+  background: var(--glass-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 26px 16px;
+  box-shadow: 0 14px 32px rgba(74, 18, 38, 0.09);
 }
 
 .section-eyebrow {
@@ -375,25 +403,23 @@ body {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.5px;
-  color: var(--champagne);
-  margin-bottom: 10px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  color: var(--gold);
+  margin-bottom: 8px;
 }
 
 .section h2 {
   font-family: 'Noto Serif Kannada', serif;
-  font-size: 28px;
-  font-weight: 600;
-  color: #fffaf0;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--wine-deep);
   line-height: 1.3;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
 }
 
 .gold-line {
-  width: 54px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
-  margin: 16px auto;
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  margin: 14px auto;
 }
 
 .story-copy {
@@ -401,14 +427,12 @@ body {
   font-size: 14.5px;
   font-weight: 400;
   line-height: 1.9;
-  color: rgba(251, 247, 240, 0.9);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
-  padding: 0 4px;
+  color: var(--text-muted);
 }
 
-/* GLASSMORPHIC BENTO CARDS SCROLLING OVER BLURRED PHOTO */
+/* PREMIUM FROSTED-IVORY BENTO CARDS */
 .bento-grid {
-  margin: 28px auto 0;
+  margin: 22px auto 0;
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
@@ -422,7 +446,7 @@ body {
   border-radius: 22px;
   padding: 24px 18px;
   text-align: center;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 28px rgba(74, 18, 38, 0.09);
   position: relative;
   overflow: hidden;
 }
@@ -433,18 +457,18 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
 }
 
 .bento-icon {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   margin: 0 auto 12px;
   border-radius: 14px;
-  background: rgba(235, 211, 163, 0.14);
-  border: 1px solid rgba(235, 211, 163, 0.25);
-  color: var(--champagne);
+  background: linear-gradient(135deg, rgba(235, 211, 163, 0.45), rgba(212, 166, 86, 0.2));
+  border: 1px solid rgba(184, 135, 61, 0.35);
+  color: var(--wine-deep);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -454,7 +478,7 @@ body {
 .bento-label {
   font-size: 11px;
   letter-spacing: 1px;
-  color: var(--champagne);
+  color: var(--gold);
   font-weight: 600;
   margin-bottom: 5px;
 }
@@ -462,14 +486,14 @@ body {
 .bento-card h3 {
   font-family: 'Noto Serif Kannada', serif;
   font-size: 20px;
-  font-weight: 600;
-  color: #fffaf0;
+  font-weight: 700;
+  color: var(--wine-deep);
   margin-bottom: 5px;
 }
 
 .bento-card p {
   font-size: 13.5px;
-  color: rgba(251, 247, 240, 0.84);
+  color: var(--text-muted);
   line-height: 1.65;
 }
 
@@ -478,32 +502,32 @@ body {
   margin-top: 12px;
   padding: 7px 16px;
   border-radius: 999px;
-  border: 1px dashed rgba(235, 211, 163, 0.35);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(235, 211, 163, 0.55);
+  border: 1px dashed rgba(184, 135, 61, 0.45);
+  background: rgba(255, 250, 240, 0.5);
+  color: rgba(94, 62, 73, 0.65);
   font-size: 12px;
   font-weight: 500;
-  opacity: 0.55;
+  opacity: 0.58;
 }
 
-/* FULL UNCROPPED PHOTO SLIDESHOW OVER BLURRED BACKGROUND */
+/* FULL UNCROPPED PHOTO SLIDESHOW OVER LIGHT-BLURRED BACKGROUND */
 .gallery-wrapper {
   position: relative;
   overflow: hidden;
 }
 
 .gallery-container {
-  margin: 26px auto 0;
+  margin: 22px auto 0;
 }
 
 .slideshow {
   position: relative;
   width: 100%;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(235, 211, 163, 0.32);
-  background: rgba(20, 5, 11, 0.72);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(212, 166, 86, 0.6);
+  background: rgba(255, 252, 247, 0.85);
+  box-shadow: 0 18px 42px rgba(74, 18, 38, 0.18);
 }
 
 .slide {
@@ -529,25 +553,26 @@ body {
 }
 
 .slide-caption-bar {
-  background: rgba(20, 5, 11, 0.85);
+  background: rgba(255, 252, 247, 0.92);
   padding: 16px 16px 18px;
   text-align: center;
-  border-top: 1px solid rgba(235, 211, 163, 0.2);
+  border-top: 1px solid rgba(184, 135, 61, 0.3);
 }
 
 .slide-tag {
   display: block;
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 1.5px;
-  color: var(--champagne);
+  color: var(--gold);
   margin-bottom: 4px;
 }
 
 .slide-caption {
   font-family: 'Noto Serif Kannada', serif;
   font-size: 20px;
-  font-weight: 500;
-  color: #ffffff;
+  font-weight: 700;
+  color: var(--wine-deep);
   line-height: 1.35;
 }
 
@@ -555,21 +580,22 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 18px auto 0;
+  margin: 16px auto 0;
   padding: 8px 14px;
   border-radius: 999px;
   background: var(--glass-card);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 22px rgba(74, 18, 38, 0.08);
 }
 
 .arrow {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(235, 211, 163, 0.38);
-  background: transparent;
-  color: var(--champagne);
+  border: 1px solid rgba(184, 135, 61, 0.45);
+  background: rgba(255, 252, 247, 0.85);
+  color: var(--wine-deep);
   font-size: 18px;
   cursor: pointer;
   display: flex;
@@ -588,37 +614,41 @@ body {
   height: 7px;
   border: 0;
   border-radius: 999px;
-  background: rgba(235, 211, 163, 0.32);
+  background: rgba(184, 135, 61, 0.35);
   cursor: pointer;
   transition: all 0.35s ease;
 }
 
 .dot.active {
   width: 22px;
-  background: var(--champagne);
+  background: var(--wine-deep);
 }
 
-/* NOTE OF GRATITUDE GLASS CARD */
+/* ROYAL GRATITUDE CARD */
 .gratitude-card {
   position: relative;
-  background: rgba(36, 9, 20, 0.74);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(145deg, rgba(74, 18, 38, 0.90), rgba(107, 29, 56, 0.92));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ivory);
   border-radius: 26px;
-  padding: 46px 20px;
+  padding: 44px 20px;
   overflow: hidden;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(235, 211, 163, 0.3);
+  box-shadow: 0 20px 45px rgba(74, 18, 38, 0.22);
+  border: 1.5px solid rgba(235, 211, 163, 0.48);
 }
 
 .gratitude-card::after {
   content: "";
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(235, 211, 163, 0.2);
+  border: 1px solid rgba(235, 211, 163, 0.25);
   border-radius: 18px;
   pointer-events: none;
+}
+
+.gratitude-card .section-eyebrow {
+  color: var(--champagne);
 }
 
 .gratitude-card h2 {
@@ -633,7 +663,7 @@ body {
   font-size: 14px;
   font-weight: 300;
   line-height: 1.9;
-  color: rgba(251, 247, 240, 0.9);
+  color: rgba(255, 253, 249, 0.92);
   position: relative;
   z-index: 1;
 }
@@ -645,46 +675,46 @@ body {
   color: var(--champagne) !important;
 }
 
-/* TRANSLUCENT FOOTER OVER BLURRED PHOTO */
+/* PREMIUM LIGHT-FROSTED FOOTER */
 footer {
-  background: rgba(14, 3, 8, 0.78);
+  background: rgba(255, 252, 247, 0.86);
   backdrop-filter: blur(12px);
-  color: var(--champagne);
-  padding: 44px 20px 60px;
+  color: var(--wine-deep);
+  padding: 40px 20px 56px;
   text-align: center;
-  border-top: 1px solid rgba(235, 211, 163, 0.2);
+  border-top: 1px solid rgba(184, 135, 61, 0.35);
 }
 
 footer h2 {
   font-family: 'Noto Serif Kannada', serif;
   font-size: 26px;
-  font-weight: 500;
-  color: var(--ivory);
-  margin: 10px 0;
+  font-weight: 700;
+  color: var(--wine-deep);
+  margin: 8px 0;
 }
 
 footer p {
   font-size: 13px;
-  font-weight: 300;
-  color: rgba(235, 211, 163, 0.75);
+  font-weight: 400;
+  color: var(--text-muted);
 }
 </style>
 </head>
 
 <body>
 
-<!-- FIXED BLURRED 1ST PHOTO BACKGROUND -->
+<!-- FIXED LIGHT-BLURRED 1ST PHOTO BACKGROUND -->
 <div class="fixed-bg-layer" aria-hidden="true">
   <img src="assets/images/Vidya1.JPG" alt="">
 </div>
 <div class="fixed-bg-tint" aria-hidden="true"></div>
 
-<!-- FIRST PAGE / WELCOME OVERLAY -->
+<!-- FIRST PAGE / WELCOME OVERLAY (WAITS FOR USER BUTTON CLICK) -->
 <div class="welcome-overlay" id="welcomeOverlay">
   <div class="welcome-box">
     <div class="welcome-eyebrow">✦ ಪ್ರೀತಿಯ ಸವಿ ನೆನಪುಗಳು ✦</div>
     <div class="welcome-names">ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್</div>
-    <p class="welcome-sub">ಮಧುರ ಸಂಗೀತದೊಂದಿಗೆ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಸುಂದರ ಕ್ಷಣಗಳನ್ನು ವೀಕ್ಷಿಸಿ</p>
+    <p class="welcome-sub">ಮಧುರ ಸಂಗೀತದೊಂದಿಗೆ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಸುಂದರ ಕ್ಷಣಗಳನ್ನು ಕಣ್ತುಂಬಿಕೊಳ್ಳಿ</p>
 
     <div class="welcome-actions">
       <button type="button" class="enter-btn" id="enterBtn">✦ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳನ್ನು ನೋಡಿ ✦</button>
@@ -699,8 +729,8 @@ footer p {
   <div class="brand">ವಿದ್ಯಾಶ್ರೀ <span>&amp;</span> ಪ್ರಸಾದ್</div>
 </header>
 
-<!-- BACKGROUND MUSIC -->
-<audio id="weddingSong" src="assets/music/Naa%20Ninage%20Kavalugaara.mp3" autoplay loop playsinline preload="auto"></audio>
+<!-- BACKGROUND MUSIC (STARTS WHEN BUTTON IS CLICKED) -->
+<audio id="weddingSong" src="assets/music/Naa%20Ninage%20Kavalugaara.mp3" loop playsinline preload="auto"></audio>
 
 <main>
 
@@ -713,16 +743,18 @@ footer p {
       <img src="assets/images/Vidya1.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್">
     </div>
 
-    <h1>
-      ವಿದ್ಯಾಶ್ರೀ
-      <span class="ampersand">&amp;</span>
-      ಪ್ರಸಾದ್
-    </h1>
+    <div class="hero-title-panel">
+      <h1>
+        ವಿದ್ಯಾಶ್ರೀ
+        <span class="ampersand">&amp;</span>
+        ಪ್ರಸಾದ್
+      </h1>
 
-    <p class="hero-subtitle">
-      ಎರಡು ಹೃದಯಗಳು, ಒಂದು ಭರವಸೆ, ಮತ್ತು ಶಾಶ್ವತ ಪ್ರೀತಿಯ ಆರಂಭ.<br>
-      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಮಧುರ ನೆನಪುಗಳು ಮತ್ತು ಮುಂದಿನ ಶುಭ ವಿವಾಹದ ಸಂಭ್ರಮ.
-    </p>
+      <p class="hero-subtitle">
+        ಎರಡು ಹೃದಯಗಳು, ಒಂದು ಭರವಸೆ, ಮತ್ತು ಶಾಶ್ವತ ಪ್ರೀತಿಯ ಆರಂಭ.<br>
+        ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಮಧುರ ನೆನಪುಗಳು ಮತ್ತು ಮುಂದಿನ ಶುಭ ವಿವಾಹದ ಸಂಭ್ರಮ.
+      </p>
+    </div>
 
     <div class="hero-meta-card">
       <div class="meta-item">
@@ -752,16 +784,18 @@ footer p {
 
 <!-- OUR ENGAGEMENT STORY & UPCOMING MARRIAGE -->
 <section class="section">
-  <span class="section-eyebrow">ಶಾಶ್ವತ ಬಂಧದ ಆರಂಭ</span>
-  <h2>ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು</h2>
-  <div class="gold-line"></div>
+  <div class="section-header-glass">
+    <span class="section-eyebrow">ಶಾಶ್ವತ ಬಂಧದ ಆರಂಭ</span>
+    <h2>ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು</h2>
+    <div class="gold-line"></div>
 
-  <p class="story-copy">
-    ನಮ್ಮ ಕುಟುಂಬದವರ ಪ್ರೀತಿ ಹಾಗೂ ಹಿರಿಯರ ಆಶೀರ್ವಾದದ ನಡುವೆ,
-    ನಾವು ಉಂಗುರಗಳನ್ನು ಬದಲಾಯಿಸಿಕೊಂಡು ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿರುವ
-    ಭರವಸೆಯನ್ನು ನೀಡಿದೆವು. ಈಗ ನಮ್ಮ ಮುಂದಿನ ಶುಭ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕಾಗಿ
-    ಪ್ರೀತಿಯಿಂದ ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.
-  </p>
+    <p class="story-copy">
+      ನಮ್ಮ ಕುಟುಂಬದವರ ಪ್ರೀತಿ ಹಾಗೂ ಹಿರಿಯರ ಆಶೀರ್ವಾದದ ನಡುವೆ,
+      ನಾವು ಉಂಗುರಗಳನ್ನು ಬದಲಾಯಿಸಿಕೊಂಡು ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿರುವ
+      ಭರವಸೆಯನ್ನು ನೀಡಿದೆವು. ಈಗ ನಮ್ಮ ಮುಂದಿನ ಶುಭ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕಾಗಿ
+      ಪ್ರೀತಿಯಿಂದ ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.
+    </p>
+  </div>
 
   <!-- BENTO MILESTONE CARDS -->
   <div class="bento-grid">
@@ -799,13 +833,15 @@ footer p {
 <!-- FULL UNCROPPED PHOTO SLIDESHOW -->
 <section class="gallery-wrapper">
   <div class="section" id="gallery">
-    <span class="section-eyebrow">ಮಧುರ ನೆನಪುಗಳು</span>
-    <h2>ಪ್ರೀತಿ ಮತ್ತು ನಗುವಿನ ಚಿತ್ರಗಳು</h2>
-    <div class="gold-line"></div>
+    <div class="section-header-glass">
+      <span class="section-eyebrow">ಮಧುರ ನೆನಪುಗಳು</span>
+      <h2>ಪ್ರೀತಿ ಮತ್ತು ನಗುವಿನ ಚಿತ್ರಗಳು</h2>
+      <div class="gold-line"></div>
 
-    <p class="story-copy">
-      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭದ ಅವಿಸ್ಮರಣೀಯ ಕ್ಷಣಗಳು — ಎಂದೆಂದಿಗೂ ಹೃದಯದಲ್ಲಿ ಉಳಿಯುವ ನೆನಪುಗಳು.
-    </p>
+      <p class="story-copy">
+        ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭದ ಅವಿಸ್ಮರಣೀಯ ಕ್ಷಣಗಳು — ಎಂದೆಂದಿಗೂ ಹೃದಯದಲ್ಲಿ ಉಳಿಯುವ ನೆನಪುಗಳು.
+      </p>
+    </div>
 
     <div class="gallery-container">
       <div class="slideshow">
@@ -1006,56 +1042,25 @@ window.addEventListener("touchmove", () => {
 }, { passive: true });
 
 // ----------------------------------
-// AUTOMATIC BACKGROUND MUSIC + WELCOME UNLOCK
+// WAIT UNTIL USER CLICKS BUTTON -> PLAY SONG & START SCROLL
 // ----------------------------------
 const song = document.getElementById("weddingSong");
 const welcomeOverlay = document.getElementById("welcomeOverlay");
 const enterBtn = document.getElementById("enterBtn");
 
-function startExperience() {
+function startExperience(e) {
+  if (e) e.preventDefault();
+
+  welcomeOverlay.classList.add("hidden");
+  startScroll();
+
   song.muted = false;
   song.volume = 1.0;
-
-  const playPromise = song.play();
-  if (playPromise !== undefined) {
-    playPromise.then(() => {
-      welcomeOverlay.classList.add("hidden");
-      startScroll();
-    }).catch(() => {
-      // Keeps welcome overlay visible until user taps the active button to unlock mobile audio
-    });
-  }
+  song.play().catch(() => {});
 }
-
-window.addEventListener("DOMContentLoaded", () => {
-  song.load();
-  startExperience();
-});
 
 enterBtn.addEventListener("click", startExperience);
 enterBtn.addEventListener("touchend", startExperience);
-
-function retryPlayOnGesture() {
-  if (song.paused) {
-    song.play().then(() => {
-      welcomeOverlay.classList.add("hidden");
-      startScroll();
-      removeGestureListeners();
-    }).catch(() => {});
-  } else {
-    removeGestureListeners();
-  }
-}
-
-function removeGestureListeners() {
-  ["click", "touchend", "pointerup", "keydown"].forEach((evt) => {
-    window.removeEventListener(evt, retryPlayOnGesture);
-  });
-}
-
-["click", "touchend", "pointerup", "keydown"].forEach((evt) => {
-  window.addEventListener(evt, retryPlayOnGesture, { passive: true });
-});
 </script>
 </body>
 </html>
