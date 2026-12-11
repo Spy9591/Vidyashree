@@ -1,79 +1,776 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vidyashree Weds Prasad</title>
+
+<title>Vidyashree ❤️ Prasad | Wedding Invitation</title>
+
+<meta name="theme-color" content="#4b101d">
+<meta name="description" content="Join us to celebrate the wedding of Vidyashree and Prasad.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-body{
-    margin:0;
-    font-family:Georgia, serif;
-    background:linear-gradient(135deg,#fff5e6,#ffe4e1);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
+:root {
+    --wine: #581727;
+    --wine-dark: #300c18;
+    --gold: #d6ad62;
+    --cream: #fff9ef;
+    --text: #49352c;
 }
 
-.card{
-    background:white;
-    max-width:700px;
-    padding:40px;
-    border-radius:20px;
-    text-align:center;
-    box-shadow:0 0 20px rgba(0,0,0,.15);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-h1{
-    color:#b22222;
-    font-size:40px;
+html {
+    scroll-behavior: smooth;
 }
 
-h2{
-    color:#8b0000;
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
 }
 
-button{
-    background:#b22222;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:30px;
-    cursor:pointer;
-    font-size:16px;
+/* Background decoration */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(214,173,98,.13), transparent 30%),
+      radial-gradient(circle at 90% 90%, rgba(88,23,39,.09), transparent 30%);
+    pointer-events: none;
+    z-index: -1;
 }
 
-#msg{
-    margin-top:20px;
-    font-size:18px;
-    color:#8b0000;
+/* Opening screen */
+
+.welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background:
+      linear-gradient(rgba(40,8,20,.87), rgba(40,8,20,.92)),
+      url('assets/images/Vidya5.jpg') center/cover;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 550px;
+    padding: 48px 25px;
+    border: 1px solid rgba(214,173,98,.7);
+    border-radius: 180px 180px 25px 25px;
+    background: rgba(255,249,239,.08);
+    backdrop-filter: blur(8px);
+    color: white;
+    box-shadow: 0 15px 60px rgba(0,0,0,.25);
+}
+
+.welcome-card .small {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.welcome-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 8vw, 68px);
+    line-height: 1.1;
+    margin: 25px 0;
+    color: #fff4d9;
+}
+
+.welcome-card p {
+    font-size: 14px;
+    line-height: 2;
+    color: #f4e4ce;
+}
+
+.gold-button {
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg,#d9b66f,#b98b43);
+    color: #36121b;
+    padding: 14px 32px;
+    margin-top: 28px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gold-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(214,173,98,.35);
+}
+
+/* Music controls */
+
+.music-control {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--wine);
+    color: white;
+    border: 1px solid var(--gold);
+    padding: 12px 18px;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    font-family: inherit;
+}
+
+.music-control span {
+    color: var(--gold);
+}
+
+.scroll-control {
+    position: fixed;
+    left: 20px;
+    bottom: 22px;
+    z-index: 500;
+    background: white;
+    color: var(--wine);
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    padding: 12px 17px;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+
+/* Main container */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section {
+    padding: 85px 20px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #a67b38;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 6vw, 54px);
+    color: var(--wine);
+    margin: 15px 0;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    background:
+      linear-gradient(rgba(45,8,20,.65),rgba(45,8,20,.78)),
+      url('assets/images/Vidya1.jpg') center/cover;
+    color: white;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 750px;
+    width: 100%;
+    padding: 60px 25px;
+    border: 1px solid rgba(214,173,98,.8);
+    background: rgba(40,8,20,.34);
+    backdrop-filter: blur(3px);
+    border-radius: 220px 220px 25px 25px;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(43px, 9vw, 82px);
+    line-height: 1.08;
+    margin: 25px 0;
+    color: #fff4d9;
+}
+
+.hero .heart {
+    color: #f0bd84;
+    font-size: 38px;
+}
+
+.hero p {
+    line-height: 2;
+    color: #fff0dc;
+    font-size: 15px;
+}
+
+/* Wedding information */
+
+.info-card {
+    max-width: 650px;
+    margin: 35px auto 0;
+    background: white;
+    padding: 40px 25px;
+    border: 1px solid #ead9b9;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(70,30,20,.07);
+}
+
+.info-row {
+    padding: 20px 5px;
+    border-bottom: 1px solid #eee3d2;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--wine);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.info-row p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.photo {
+    background: white;
+    padding: 9px;
+    border: 1px solid #e5d1ac;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(50,20,20,.09);
+    overflow: hidden;
+    transition: transform .4s, box-shadow .4s;
+}
+
+.photo:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(50,20,20,.16);
+}
+
+.photo img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+}
+
+.photo p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--wine);
+    padding: 12px 5px 5px;
+}
+
+/* Blessings */
+
+.blessing {
+    background: linear-gradient(135deg,#4b101d,#721f31);
+    color: white;
+    border-radius: 30px;
+    padding: 60px 25px;
+    margin: 30px auto;
+}
+
+.blessing h2 {
+    color: #f5d89f;
+}
+
+.blessing p {
+    max-width: 600px;
+    margin: 15px auto;
+    line-height: 2;
+    font-size: 15px;
+    color: #fff0dc;
+}
+
+/* Footer */
+
+footer {
+    background: var(--wine-dark);
+    text-align: center;
+    color: #f5d89f;
+    padding: 40px 15px;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+}
+
+/* Animations */
+
+.fade-in {
+    animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media(max-width:650px) {
+    .section {
+        padding: 60px 10px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .photo img {
+        height: 190px;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero-content {
+        padding: 55px 15px;
+    }
+
+    .music-control {
+        right: 12px;
+        bottom: 15px;
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .scroll-control {
+        left: 12px;
+        bottom: 15px;
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+}
+
+@media(max-width:380px) {
+    .photo img {
+        height: 155px;
+    }
 }
 </style>
 </head>
+
 <body>
 
-<div class="card">
-    <h2>💐 Wedding Invitation 💐</h2>
+<!-- Opening invitation -->
 
-    <h1>Vidyashree ❤️ Prasad</h1>
+<div class="welcome" id="welcome">
+    <div class="welcome-card fade-in">
+        <div class="small">You are cordially invited</div>
 
-    <p>Together with our families,<br>
-    we invite you to celebrate our special day.</p>
+        <h1>Vidyashree<br>
+        <span style="color:#d6ad62">❤️</span><br>
+        Prasad</h1>
 
-    <p><strong>Date:</strong> Coming Soon</p>
-    <p><strong>Venue:</strong> Coming Soon</p>
+        <p>
+            Two hearts, one beautiful journey.<br>
+            Join us as we celebrate our wedding.
+        </p>
 
-    <button onclick="showMessage()">View Blessings</button>
+        <button class="gold-button" onclick="openInvitation()">
+            ✨ Open Wedding Invitation ✨
+        </button>
 
-    <div id="msg"></div>
+        <p style="font-size:11px;margin-top:20px">
+            Tap to enter & enjoy the music
+        </p>
+    </div>
 </div>
 
+<!-- Background music -->
+
+<audio id="weddingSong" loop preload="auto">
+    <source src="assets/music/Naa-Ninage-Kavalugaara.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music button -->
+
+<button class="music-control" id="musicButton" onclick="toggleMusic()">
+    <span>♫</span> Music: ON
+</button>
+
+<!-- Auto scroll button -->
+
+<button class="scroll-control" id="scrollButton" onclick="toggleScroll()">
+    ↓ Scroll: ON
+</button>
+
+<!-- Hero -->
+
+<section class="hero" id="home">
+    <div class="hero-content fade-in">
+
+        <div class="eyebrow">Wedding Celebration</div>
+
+        <div class="ornament">❧ ✦ ❧</div>
+
+        <h1>
+            Vidyashree
+            <span class="heart">♥</span>
+            Prasad
+        </h1>
+
+        <p>
+            Together with our families,<br>
+            we invite you to celebrate<br>
+            the beginning of our forever.
+        </p>
+
+        <div class="ornament">✧</div>
+
+        <p style="letter-spacing:3px;color:#e6c98d">
+            WITH LOVE & BLESSINGS
+        </p>
+
+    </div>
+</section>
+
+<div class="container">
+
+<!-- Welcome message -->
+
+<section class="section">
+    <div class="eyebrow">A beautiful beginning</div>
+
+    <h2>Our Wedding Invitation</h2>
+
+    <div class="ornament">❦</div>
+
+    <p style="max-width:650px;margin:auto;line-height:2">
+        With the blessings of our elders and the love of our families,
+        we joyfully invite you to be a part of our special day.
+        Your presence and blessings will make our celebration
+        even more memorable.
+    </p>
+</section>
+
+<!-- Wedding details -->
+
+<section class="section" id="details">
+
+    <div class="eyebrow">Save the Date</div>
+
+    <h2>Wedding Details</h2>
+
+    <div class="ornament">✦ ❦ ✦</div>
+
+    <div class="info-card">
+
+        <div class="info-row">
+            <h3>💍 The Wedding</h3>
+            <p>Vidyashree & Prasad</p>
+        </div>
+
+        <div class="info-row">
+            <h3>📅 Wedding Date</h3>
+            <p>Coming Soon</p>
+        </div>
+
+        <div class="info-row">
+            <h3>⏰ Muhurtham</h3>
+            <p>Coming Soon</p>
+        </div>
+
+        <div class="info-row">
+            <h3>📍 Venue</h3>
+            <p>Venue details coming soon</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Photo gallery -->
+
+<section class="section" id="gallery">
+
+    <div class="eyebrow">Beautiful Memories</div>
+
+    <h2>Our Photo Gallery</h2>
+
+    <div class="ornament">❦</div>
+
+    <p>Some beautiful moments captured with love.</p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="assets/images/Vidya1.jpg"
+                 alt="Vidyashree and Prasad photo 1" loading="lazy">
+            <p>Beautiful Moments</p>
+        </div>
+
+        <div class="photo">
+            <img src="assets/images/Vidya2.jpg"
+                 alt="Vidyashree and Prasad photo 2" loading="lazy">
+            <p>Together Forever</p>
+        </div>
+
+        <div class="photo">
+            <img src="assets/images/Vidya3.jpg"
+                 alt="Vidyashree and Prasad photo 3" loading="lazy">
+            <p>Made for Each Other</p>
+        </div>
+
+        <div class="photo">
+            <img src="assets/images/Vidya4.jpg"
+                 alt="Vidyashree and Prasad photo 4" loading="lazy">
+            <p>Special Memories</p>
+        </div>
+
+        <div class="photo">
+            <img src="assets/images/Vidya5.jpg"
+                 alt="Vidyashree and Prasad photo 5" loading="lazy">
+            <p>Our Happiness</p>
+        </div>
+
+        <div class="photo">
+            <img src="assets/images/Vidya6.jpg"
+                 alt="Vidyashree and Prasad photo 6" loading="lazy">
+            <p>A New Beginning</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Blessings -->
+
+<section class="section">
+    <div class="blessing">
+
+        <div class="ornament">🙏</div>
+
+        <h2>Your Blessings Mean Everything</h2>
+
+        <p>
+            As we begin this beautiful journey together,
+            we seek your love, blessings and good wishes.
+            Please join us and make our special day unforgettable.
+        </p>
+
+        <div class="ornament">♥</div>
+
+        <p>With love,<br>
+        Vidyashree & Prasad</p>
+
+    </div>
+</section>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+    <div class="ornament">❦</div>
+
+    <h2>Vidyashree ❤️ Prasad</h2>
+
+    <p>A new chapter. A lifetime of love.</p>
+
+    <p style="font-size:11px;margin-top:15px">
+        Made with ❤️ for our special day
+    </p>
+</footer>
+
 <script>
-function showMessage() {
-    document.getElementById('msg').innerHTML =
-    "🙏 Thank you for your love and blessings. We look forward to celebrating with you. 🙏";
+
+const song = document.getElementById("weddingSong");
+const musicButton = document.getElementById("musicButton");
+const scrollButton = document.getElementById("scrollButton");
+
+let scrolling = false;
+let scrollFrame = null;
+let lastFrameTime = 0;
+
+const scrollSpeed = 18; // Pixels per second
+
+// Open invitation and start music
+
+async function openInvitation() {
+
+    document.getElementById("welcome").classList.add("hide");
+
+    try {
+        await song.play();
+        musicButton.innerHTML = "<span>♫</span> Music: ON";
+    } catch (error) {
+        musicButton.innerHTML = "<span>♫</span> Play Music";
+    }
+
+    startScroll();
 }
+
+// Play / Pause music
+
+async function toggleMusic() {
+
+    if (song.paused) {
+        try {
+            await song.play();
+            musicButton.innerHTML = "<span>♫</span> Music: ON";
+        } catch (error) {
+            musicButton.innerHTML = "<span>♫</span> Tap to Play";
+        }
+    } else {
+        song.pause();
+        musicButton.innerHTML = "<span>♫</span> Music: OFF";
+    }
+}
+
+// Smooth automatic scrolling
+
+function scrollAnimation(timestamp) {
+
+    if (!scrolling) return;
+
+    if (!lastFrameTime) lastFrameTime = timestamp;
+
+    const delta = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = timestamp;
+
+    const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    if (window.scrollY >= maxScroll - 2) {
+        stopScroll();
+        return;
+    }
+
+    window.scrollBy(0, scrollSpeed * delta);
+
+    scrollFrame = requestAnimationFrame(scrollAnimation);
+}
+
+function startScroll() {
+
+    if (scrolling) return;
+
+    scrolling = true;
+    lastFrameTime = 0;
+
+    scrollButton.innerHTML = "Ⅱ Scroll: PAUSE";
+
+    scrollFrame = requestAnimationFrame(scrollAnimation);
+}
+
+function stopScroll() {
+
+    scrolling = false;
+
+    if (scrollFrame) {
+        cancelAnimationFrame(scrollFrame);
+    }
+
+    scrollFrame = null;
+    lastFrameTime = 0;
+
+    scrollButton.innerHTML = "↓ Scroll: OFF";
+}
+
+function toggleScroll() {
+
+    if (scrolling) {
+        stopScroll();
+    } else {
+        startScroll();
+    }
+}
+
+// Stop automatic scrolling when the visitor manually interacts
+// with the page. The button can restart it.
+
+window.addEventListener("wheel", () => {
+    if (scrolling) stopScroll();
+}, { passive: true });
+
+window.addEventListener("touchstart", () => {
+    if (scrolling) stopScroll();
+}, { passive: true });
+
+window.addEventListener("keydown", (event) => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)) {
+        if (scrolling) stopScroll();
+    }
+});
+
+// Pause scrolling when the page is hidden
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && scrolling) {
+        stopScroll();
+    }
+});
+
 </script>
 
 </body>
