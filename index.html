@@ -21,7 +21,7 @@
   --ivory-soft: #f3eadb;
   --text-dark: #2c1e18;
   --text-muted: #6e5c54;
-  --glass-dark: rgba(24, 6, 14, 0.82);
+  --glass-dark: rgba(24, 6, 14, 0.84);
   --glass-border: rgba(235, 211, 163, 0.25);
 }
 
@@ -33,7 +33,6 @@
 
 html {
   background-color: #0b0206;
-  /* NOTE: scroll-behavior: smooth intentionally omitted so JS auto-scroll never stutters or sticks */
 }
 
 body {
@@ -56,15 +55,13 @@ body {
   max-width: 460px;
   margin: 0 auto;
   z-index: 999;
-  background:
-    radial-gradient(circle at 50% 40%, rgba(66, 17, 36, 0.9), rgba(14, 3, 8, 0.98)),
-    url("assets/images/Vidya1.JPG") center/contain no-repeat;
+  background: radial-gradient(circle at 50% 40%, #3a0e20 0%, #12040a 92%);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 28px;
+  padding: 24px;
   color: var(--ivory);
   transition: opacity 0.55s ease, visibility 0.55s ease;
   cursor: pointer;
@@ -79,16 +76,14 @@ body {
 .welcome-box {
   border: 1px solid rgba(235, 211, 163, 0.32);
   border-radius: 26px;
-  padding: 36px 24px;
-  background: rgba(20, 5, 11, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 36px 20px;
+  background: rgba(20, 5, 11, 0.78);
   width: 100%;
 }
 
 .welcome-eyebrow {
   font-size: 12px;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   color: var(--champagne);
   margin-bottom: 12px;
 }
@@ -105,21 +100,23 @@ body {
   font-size: 13.5px;
   color: rgba(251, 247, 240, 0.82);
   margin-bottom: 26px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .enter-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 13px 28px;
+  padding: 14px 22px;
   border-radius: 999px;
   border: 1px solid var(--champagne);
   background: linear-gradient(135deg, #ebd3a3, #c99e56);
   color: #14050b;
   font-family: 'Noto Sans Kannada', sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  line-height: 1.4;
   cursor: pointer;
   box-shadow: 0 10px 28px rgba(201, 158, 86, 0.35);
   animation: pulseBtn 2s infinite;
@@ -127,7 +124,7 @@ body {
 
 @keyframes pulseBtn {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
+  50% { transform: scale(1.03); }
 }
 
 /* AMBIENT FLOATING HEADER */
@@ -166,15 +163,14 @@ body {
   color: var(--champagne);
 }
 
-/* MOBILE EDITORIAL HERO (NO OVERZOOM) */
+/* MOBILE EDITORIAL HERO */
 .hero {
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 86px 20px 54px;
+  padding: 82px 16px 48px;
   color: var(--ivory);
   background: radial-gradient(circle at 50% 30%, #3a0e20 0%, #14050b 85%);
   position: relative;
@@ -184,7 +180,7 @@ body {
 .hero::before {
   content: "";
   position: absolute;
-  inset: 12px;
+  inset: 10px;
   border: 1px solid rgba(235, 211, 163, 0.22);
   border-radius: 22px;
   pointer-events: none;
@@ -211,12 +207,11 @@ body {
   margin-bottom: 18px;
 }
 
-/* HERO COUPLE PORTRAIT FRAME (FITS FULL PHOTO WITHOUT CROPPING) */
+/* FULL UNCROPPED HERO PHOTO IN MOBILE VIEW */
 .hero-photo-frame {
   width: 100%;
-  max-width: 340px;
   margin: 0 auto 22px;
-  border-radius: 20px;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(235, 211, 163, 0.35);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
@@ -226,8 +221,6 @@ body {
 .hero-photo-frame img {
   width: 100%;
   height: auto;
-  max-height: 360px;
-  object-fit: contain;
   display: block;
 }
 
@@ -249,11 +242,12 @@ body {
 }
 
 .hero-subtitle {
-  margin: 18px auto 0;
+  margin: 16px auto 0;
   font-size: 14px;
   font-weight: 300;
   line-height: 1.85;
-  color: rgba(251, 247, 240, 0.85);
+  color: rgba(251, 247, 240, 0.86);
+  padding: 0 6px;
 }
 
 .hero-meta-card {
@@ -261,8 +255,8 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  margin-top: 26px;
-  padding: 18px 22px;
+  margin-top: 24px;
+  padding: 18px 20px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(235, 211, 163, 0.28);
@@ -282,7 +276,7 @@ body {
 
 .meta-value {
   font-family: 'Noto Serif Kannada', serif;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--ivory);
 }
@@ -293,10 +287,36 @@ body {
   background: rgba(235, 211, 163, 0.25);
 }
 
+/* FADED-OUT PRE-WEDDING SHOOT COMING SOON BUTTON */
+.coming-soon-wrap {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.coming-soon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px dashed rgba(235, 211, 163, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(235, 211, 163, 0.55);
+  font-family: 'Noto Sans Kannada', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  opacity: 0.55;
+  cursor: not-allowed;
+  user-select: none;
+  pointer-events: none;
+}
+
 /* SHARED MOBILE SECTION STYLES */
 .section {
   width: 100%;
-  padding: 60px 18px;
+  padding: 56px 16px;
   text-align: center;
 }
 
@@ -330,11 +350,12 @@ body {
   font-weight: 400;
   line-height: 1.9;
   color: var(--text-muted);
+  padding: 0 4px;
 }
 
 /* MOBILE SINGLE-COLUMN BENTO CARDS */
 .bento-grid {
-  margin: 32px auto 0;
+  margin: 30px auto 0;
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
@@ -396,7 +417,20 @@ body {
   line-height: 1.65;
 }
 
-/* MOBILE GALLERY — FITS FULL PHOTO WITHOUT OVERZOOM OR CROPPING */
+.bento-card .coming-soon-pill-light {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px dashed rgba(110, 92, 84, 0.35);
+  background: rgba(243, 234, 219, 0.55);
+  color: rgba(110, 92, 84, 0.65);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* FULL UNCROPPED PHOTO SLIDESHOW */
 .gallery-wrapper {
   background: var(--bg-dark);
   color: var(--ivory);
@@ -413,16 +447,16 @@ body {
 }
 
 .gallery-container {
-  margin: 28px auto 0;
+  margin: 26px auto 0;
 }
 
 .slideshow {
   position: relative;
   width: 100%;
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid rgba(235, 211, 163, 0.28);
-  background: #1c0810;
+  background: #14050b;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
@@ -430,7 +464,7 @@ body {
   display: none;
   flex-direction: column;
   width: 100%;
-  animation: fadeSlide 0.65s ease;
+  animation: fadeSlide 0.6s ease;
 }
 
 .slide.active {
@@ -442,27 +476,15 @@ body {
   to { opacity: 1; }
 }
 
-.slide-image-wrap {
-  width: 100%;
-  background: #14050b;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Full uncropped image fit for mobile screen */
 .slide img {
   width: 100%;
   height: auto;
-  max-height: 72vh;
-  object-fit: contain;
   display: block;
 }
 
-/* Caption placed cleanly below photo so it never covers faces */
 .slide-caption-bar {
   background: linear-gradient(180deg, #1d0710 0%, #14050b 100%);
-  padding: 16px 18px 18px;
+  padding: 16px 16px 18px;
   text-align: center;
   border-top: 1px solid rgba(235, 211, 163, 0.16);
 }
@@ -601,13 +623,13 @@ footer p {
 
 <body>
 
-<!-- WELCOME OVERLAY (GUARANTEES MUSIC + AUTO-SCROLL START ON MOBILE) -->
+<!-- WELCOME OVERLAY -->
 <div class="welcome-overlay" id="welcomeOverlay">
   <div class="welcome-box">
-    <div class="welcome-eyebrow">✦ ನಿಶ್ಚಿತಾರ್ಥದ ಆಮಂತ್ರಣ ✦</div>
+    <div class="welcome-eyebrow">✦ ಪ್ರೀತಿಯ ಸವಿ ನೆನಪುಗಳು ✦</div>
     <div class="welcome-names">ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್</div>
-    <p class="welcome-sub">ಸಂಗೀತದೊಂದಿಗೆ ನಮ್ಮ ಮಧುರ ಕ್ಷಣಗಳನ್ನು ವೀಕ್ಷಿಸಲು ಕೆಳಗೆ ಸ್ಪರ್ಶಿಸಿ</p>
-    <button type="button" class="enter-btn" id="enterBtn">♫ ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ</button>
+    <p class="welcome-sub">ಮಧುರ ಸಂಗೀತದೊಂದಿಗೆ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಸುಂದರ ಕ್ಷಣಗಳನ್ನು ವೀಕ್ಷಿಸಿ</p>
+    <button type="button" class="enter-btn" id="enterBtn">✦ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳನ್ನು ನೋಡಿ ✦</button>
   </div>
 </div>
 
@@ -637,7 +659,7 @@ footer p {
 
     <p class="hero-subtitle">
       ಎರಡು ಹೃದಯಗಳು, ಒಂದು ಭರವಸೆ, ಮತ್ತು ಶಾಶ್ವತ ಪ್ರೀತಿಯ ಆರಂಭ.<br>
-      ನಾವು ಒಪ್ಪಿಗೆ ಸೂಚಿಸಿದ ಆ ಸುಂದರ ದಿನದ ಮಧುರ ನೆನಪುಗಳು.
+      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಮಧುರ ನೆನಪುಗಳು ಮತ್ತು ಮುಂದಿನ ಶುಭ ವಿವಾಹದ ಸಂಭ್ರಮ.
     </p>
 
     <div class="hero-meta-card">
@@ -647,19 +669,26 @@ footer p {
       </div>
       <div class="meta-divider"></div>
       <div class="meta-item">
-        <span class="meta-label">ಶುಭ ದಿನಾಂಕ</span>
+        <span class="meta-label">ಶುಭ ವಿವಾಹ ದಿನಾಂಕ</span>
         <span class="meta-value">15 ಫೆಬ್ರವರಿ 2027</span>
       </div>
       <div class="meta-divider"></div>
       <div class="meta-item">
-        <span class="meta-label">ಶುಭ ಮುಹೂರ್ತ</span>
+        <span class="meta-label">ವಿವಾಹ ಮುಹೂರ್ತ</span>
         <span class="meta-value">ಬೆಳಿಗ್ಗೆ 9:45 – 10:45</span>
       </div>
+    </div>
+
+    <!-- FADED-OUT PRE-WEDDING SHOOT COMING SOON BUTTON -->
+    <div class="coming-soon-wrap">
+      <button type="button" class="coming-soon-btn" disabled aria-disabled="true">
+        ✨ ಪ್ರೀ-ವೆಡ್ಡಿಂಗ್ ಶೂಟ್ ಶೀಘ್ರದಲ್ಲೇ...
+      </button>
     </div>
   </div>
 </section>
 
-<!-- OUR ENGAGEMENT STORY -->
+<!-- OUR ENGAGEMENT STORY & UPCOMING MARRIAGE -->
 <section class="section">
   <span class="section-eyebrow">ಶಾಶ್ವತ ಬಂಧದ ಆರಂಭ</span>
   <h2>ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು</h2>
@@ -668,8 +697,8 @@ footer p {
   <p class="story-copy">
     ನಮ್ಮ ಕುಟುಂಬದವರ ಪ್ರೀತಿ ಹಾಗೂ ಹಿರಿಯರ ಆಶೀರ್ವಾದದ ನಡುವೆ,
     ನಾವು ಉಂಗುರಗಳನ್ನು ಬದಲಾಯಿಸಿಕೊಂಡು ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿರುವ
-    ಭರವಸೆಯನ್ನು ನೀಡಿದೆವು. ಪ್ರತಿಯೊಂದು ನಗು, ಪ್ರತಿಯೊಂದು ನೋಟ ಮತ್ತು
-    ಪ್ರತಿಯೊಂದು ಸಂತಸದ ಕ್ಷಣವೂ ನಮ್ಮ ಹೊಸ ಪಯಣದ ಸವಿ ನೆನಪಾಗಿದೆ.
+    ಭರವಸೆಯನ್ನು ನೀಡಿದೆವು. ಈಗ ನಮ್ಮ ಮುಂದಿನ ಶುಭ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕಾಗಿ
+    ಪ್ರೀತಿಯಿಂದ ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.
   </p>
 
   <!-- BENTO MILESTONE CARDS -->
@@ -684,27 +713,28 @@ footer p {
     <div class="bento-card">
       <div class="bento-icon">✦</div>
       <div class="bento-label">ಮಧುರ ಘಟ್ಟ</div>
-      <h3>ಉಂಗುರ ಬದಲಾವಣೆ</h3>
-      <p>ಕುಟುಂಬದವರ ಆಶೀರ್ವಾದ ಮತ್ತು ಸಂಭ್ರಮದೊಂದಿಗೆ ಬೆಸೆದ ಪವಿತ್ರ ಬಂಧ.</p>
+      <h3>ನಿಶ್ಚಿತಾರ್ಥ ಸಂಭ್ರಮ</h3>
+      <p>ಹಿರಿಯರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ ನೆರವೇರಿದ ಸುಂದರ ಉಂಗುರ ಬದಲಾವಣೆ.</p>
     </div>
 
     <div class="bento-card">
       <div class="bento-icon">◷</div>
-      <div class="bento-label">ದಿನಾಂಕ &amp; ಸಮಯ</div>
+      <div class="bento-label">ಮದುವೆಯ ದಿನಾಂಕ &amp; ಸಮಯ</div>
       <h3>15 ಫೆಬ್ರವರಿ 2027</h3>
-      <p>ಬೆಳಿಗ್ಗೆ 9:45 – 10:45 ಶುಭ ಮುಹೂರ್ತ</p>
+      <p>ಬೆಳಿಗ್ಗೆ 9:45 – 10:45 ಶುಭ ವಿವಾಹ ಮುಹೂರ್ತ</p>
     </div>
 
     <div class="bento-card">
-      <div class="bento-icon">❦</div>
-      <div class="bento-label">ಮುಂದಿನ ಅಧ್ಯಾಯ</div>
-      <h3>ಸುಂದರ ಭವಿಷ್ಯ</h3>
-      <p>ನಮ್ಮ ಮುಂದಿನ ಸಂಭ್ರಮದ ಕ್ಷಣಗಳಿಗಾಗಿ ಕಾತುರದಿಂದ ಕಾಯುತ್ತಿದ್ದೇವೆ.</p>
+      <div class="bento-icon">📸</div>
+      <div class="bento-label">ಮುಂದಿನ ವಿಶೇಷ</div>
+      <h3>ಪ್ರೀ-ವೆಡ್ಡಿಂಗ್ ಶೂಟ್</h3>
+      <p>ನಮ್ಮ ಪ್ರೀತಿಯ ಹೊಸ ಪಯಣದ ಸುಂದರ ಕ್ಷಣಗಳು ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿವೆ.</p>
+      <span class="coming-soon-pill-light">✨ ಪ್ರೀ-ವೆಡ್ಡಿಂಗ್ ಶೂಟ್ ಶೀಘ್ರದಲ್ಲೇ...</span>
     </div>
   </div>
 </section>
 
-<!-- PHOTO SLIDESHOW (FITS FULL PHOTO WITHOUT OVERZOOM) -->
+<!-- FULL UNCROPPED PHOTO SLIDESHOW -->
 <section class="gallery-wrapper">
   <div class="section" id="gallery">
     <span class="section-eyebrow">ಮಧುರ ನೆನಪುಗಳು</span>
@@ -719,9 +749,7 @@ footer p {
       <div class="slideshow">
 
         <div class="slide active">
-          <div class="slide-image-wrap">
-            <img src="assets/images/Vidya1.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 1">
-          </div>
+          <img src="assets/images/Vidya1.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 1">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 01</span>
             <div class="slide-caption">ಶಾಶ್ವತ ಪಯಣದ ಆರಂಭ</div>
@@ -729,9 +757,7 @@ footer p {
         </div>
 
         <div class="slide">
-          <div class="slide-image-wrap">
-            <img src="assets/images/Vidya2.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 2">
-          </div>
+          <img src="assets/images/Vidya2.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 2">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 02</span>
             <div class="slide-caption">ಎರಡು ಹೃದಯಗಳು, ಒಂದೇ ಭರವಸೆ</div>
@@ -739,9 +765,7 @@ footer p {
         </div>
 
         <div class="slide">
-          <div class="slide-image-wrap">
-            <img src="assets/images/Vidya3.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 3">
-          </div>
+          <img src="assets/images/Vidya3.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 3">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 03</span>
             <div class="slide-caption">ವಿಧಿ ಬರೆದ ಸುಂದರ ಬಂಧ</div>
@@ -749,9 +773,7 @@ footer p {
         </div>
 
         <div class="slide">
-          <div class="slide-image-wrap">
-            <img src="assets/images/Vidya4.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 4">
-          </div>
+          <img src="assets/images/Vidya4.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 4">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 04</span>
             <div class="slide-caption">ಸಂತಸದ ನಗು ಮತ್ತು ಆಶೀರ್ವಾದಗಳು</div>
@@ -759,9 +781,7 @@ footer p {
         </div>
 
         <div class="slide">
-          <div class="slide-image-wrap">
-            <img src="assets/images/Vidya5.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 5">
-          </div>
+          <img src="assets/images/Vidya5.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 5">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 05</span>
             <div class="slide-caption">ಪರಿಶುದ್ಧ ಆನಂದ</div>
@@ -769,9 +789,7 @@ footer p {
         </div>
 
         <div class="slide">
-          <div class="slide-image-wrap">
-            <img src="assets/images/Vidya6.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 6">
-          </div>
+          <img src="assets/images/Vidya6.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 6">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 06</span>
             <div class="slide-caption">ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿ</div>
@@ -798,8 +816,8 @@ footer p {
 
     <p>
       ನಮ್ಮ ಕುಟುಂಬಸ್ಥರು ಮತ್ತು ಆತ್ಮೀಯ ಸ್ನೇಹಿತರ ಪ್ರೀತಿ, ಹಾರೈಕೆ ಹಾಗೂ ಉಪಸ್ಥಿತಿಯಿಂದ
-      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥವು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಯಿತು. ಈ ಸುಂದರ ಕ್ಷಣದಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ
-      ಭಾಗಿಯಾಗಿ ಆಶೀರ್ವದಿಸಿದ ನಿಮಗೆಲ್ಲರಿಗೂ ಹೃತ್ಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು.
+      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥವು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಯಿತು. ಮುಂಬರುವ ನಮ್ಮ ಶುಭ ವಿವಾಹಕ್ಕೂ
+      ತಮ್ಮೆಲ್ಲರ ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದ ಸದಾ ನಮ್ಮೊಂದಿಗಿರಲಿ.
     </p>
 
     <p class="signature">
@@ -811,7 +829,7 @@ footer p {
 </main>
 
 <footer>
-  <span class="section-eyebrow">ನಿಶ್ಚಿತಾರ್ಥದ ಸವಿ ನೆನಪು</span>
+  <span class="section-eyebrow">ಶುಭ ವಿವಾಹ • 15 ಫೆಬ್ರವರಿ 2027</span>
   <h2>ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್</h2>
   <p>ಎರಡು ಜೀವಗಳು, ಒಂದೇ ಪಯಣ • ಪ್ರೀತಿಯಿಂದ ಸೆರೆಹಿಡಿದ ಕ್ಷಣಗಳು</p>
 </footer>
@@ -884,7 +902,7 @@ restartGallery();
 let autoScroll = false;
 let lastTime = 0;
 let exactScrollY = 0;
-const scrollSpeed = 65; // Smooth, steady speed (px/sec)
+const scrollSpeed = 65;
 
 function scrollStep(timestamp) {
   if (!autoScroll) return;
@@ -917,7 +935,6 @@ function startScroll() {
   requestAnimationFrame(scrollStep);
 }
 
-// Stop auto-scroll only when user manually swipes or uses mouse wheel
 window.addEventListener("wheel", () => {
   autoScroll = false;
 }, { passive: true });
