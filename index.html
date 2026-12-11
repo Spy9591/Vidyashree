@@ -42,7 +42,6 @@ body {
   color: var(--text-dark);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  /* STRICT MOBILE VIEW CONTAINER */
   max-width: 460px;
   min-height: 100vh;
   margin: 0 auto;
@@ -50,7 +49,88 @@ body {
   position: relative;
 }
 
-/* AMBIENT FLOATING HEADER (CENTERED BRAND ONLY) */
+/* WELCOME OVERLAY TO UNLOCK MOBILE AUDIO */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  max-width: 460px;
+  margin: 0 auto;
+  z-index: 999;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(66, 17, 36, 0.88), rgba(14, 3, 8, 0.97)),
+    url("assets/images/Vidya1.JPG") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 28px;
+  color: var(--ivory);
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+  cursor: pointer;
+}
+
+.welcome-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-box {
+  border: 1px solid rgba(235, 211, 163, 0.32);
+  border-radius: 26px;
+  padding: 36px 24px;
+  background: rgba(20, 5, 11, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  width: 100%;
+}
+
+.welcome-eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--champagne);
+  margin-bottom: 12px;
+}
+
+.welcome-names {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #fffaf0;
+  margin-bottom: 10px;
+}
+
+.welcome-sub {
+  font-size: 13.5px;
+  color: rgba(251, 247, 240, 0.8);
+  margin-bottom: 26px;
+  line-height: 1.7;
+}
+
+.enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--champagne);
+  background: linear-gradient(135deg, #ebd3a3, #c99e56);
+  color: #14050b;
+  font-family: 'Noto Sans Kannada', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(201, 158, 86, 0.35);
+  animation: pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* AMBIENT FLOATING HEADER */
 .topbar {
   position: fixed;
   top: 12px;
@@ -116,7 +196,6 @@ body {
   width: 100%;
   position: relative;
   z-index: 2;
-  animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .badge-pill {
@@ -498,18 +577,7 @@ footer p {
   color: rgba(235, 211, 163, 0.7);
 }
 
-/* ANIMATION & REVEAL */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* REVEAL */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -525,14 +593,22 @@ footer p {
 
 <body>
 
+<!-- WELCOME OVERLAY (GUARANTEES MUSIC + AUTO-SCROLL START ON MOBILE) -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-box">
+    <div class="welcome-eyebrow">✦ ನಿಶ್ಚಿತಾರ್ಥದ ಆಮಂತ್ರಣ ✦</div>
+    <div class="welcome-names">ವಿದ್ಯಾಶ್ರೀ &amp; ಪ್ರಸಾದ್</div>
+    <p class="welcome-sub">ಸಂಗೀತದೊಂದಿಗೆ ನಮ್ಮ ಮಧುರ ಕ್ಷಣಗಳನ್ನು ವೀಕ್ಷಿಸಲು ಕೆಳಗೆ ಸ್ಪರ್ಶಿಸಿ</p>
+    <button type="button" class="enter-btn" id="enterBtn">♫ ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ</button>
+  </div>
+</div>
+
 <header class="topbar">
   <div class="brand">ವಿದ್ಯಾಶ್ರೀ <span>&amp;</span> ಪ್ರಸಾದ್</div>
 </header>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="weddingSong" autoplay loop playsinline preload="auto">
-  <source src="assets/music/Naa%20Ninage%20Kavalugaara.mp3" type="audio/mpeg">
-</audio>
+<audio id="weddingSong" src="assets/music/Naa%20Ninage%20Kavalugaara.mp3" autoplay loop playsinline preload="auto"></audio>
 
 <main>
 
@@ -793,11 +869,11 @@ document.getElementById("nextSlide").addEventListener("click", () => {
 restartGallery();
 
 // ----------------------------------
-// AUTOMATIC PAGE SCROLL (FASTER SPEED)
+// AUTOMATIC PAGE SCROLL
 // ----------------------------------
-let autoScroll = true;
+let autoScroll = false;
 let lastTime = 0;
-const scrollSpeed = 68; // Increased speed (pixels per second)
+const scrollSpeed = 72;
 
 function scrollStep(timestamp) {
   if (!autoScroll) return;
@@ -819,12 +895,12 @@ function scrollStep(timestamp) {
 }
 
 function startScroll() {
+  if (autoScroll) return;
   autoScroll = true;
   lastTime = 0;
   requestAnimationFrame(scrollStep);
 }
 
-// Pause auto-scroll if the user manually touches or scrolls
 window.addEventListener("wheel", () => {
   autoScroll = false;
 }, { passive: true });
@@ -833,28 +909,59 @@ window.addEventListener("touchmove", () => {
   autoScroll = false;
 }, { passive: true });
 
-window.addEventListener("load", () => {
-  setTimeout(startScroll, 600);
-});
-
 // ----------------------------------
-// AUTOMATIC BACKGROUND MUSIC
+// AUTOMATIC BACKGROUND MUSIC + WELCOME UNLOCK
 // ----------------------------------
 const song = document.getElementById("weddingSong");
+const welcomeOverlay = document.getElementById("welcomeOverlay");
 
-function tryPlaySong() {
-  if (!song.paused) return;
-  song.play().catch(() => {
-    // Mobile browsers may block unmuted audio until first screen touch/interaction
+function startExperience() {
+  song.muted = false;
+  song.volume = 1.0;
+
+  const playPromise = song.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      // Audio unlocked and playing
+      welcomeOverlay.classList.add("hidden");
+      startScroll();
+    }).catch(() => {
+      // Keep welcome overlay visible so user taps once to unlock audio
+    });
+  }
+}
+
+// 1. Try playing immediately on load (works on desktop/some browsers)
+window.addEventListener("DOMContentLoaded", () => {
+  song.load();
+  startExperience();
+});
+
+// 2. Guaranteed unlock when user taps anywhere on the welcome card/button
+welcomeOverlay.addEventListener("click", startExperience);
+welcomeOverlay.addEventListener("touchend", startExperience);
+
+// 3. Persistent fallback: keep retrying on user interaction until song actually plays
+function retryPlayOnGesture() {
+  if (song.paused) {
+    song.play().then(() => {
+      welcomeOverlay.classList.add("hidden");
+      startScroll();
+      removeGestureListeners();
+    }).catch(() => {});
+  } else {
+    removeGestureListeners();
+  }
+}
+
+function removeGestureListeners() {
+  ["click", "touchend", "pointerup", "keydown"].forEach((evt) => {
+    window.removeEventListener(evt, retryPlayOnGesture);
   });
 }
 
-window.addEventListener("DOMContentLoaded", tryPlaySong);
-window.addEventListener("load", tryPlaySong);
-
-// Automatically unlock audio on any first tap, touch, or scroll interaction
-["touchstart", "click", "scroll", "keydown"].forEach((evt) => {
-  window.addEventListener(evt, tryPlaySong, { once: true, passive: true });
+["click", "touchend", "pointerup", "keydown"].forEach((evt) => {
+  window.addEventListener(evt, retryPlayOnGesture, { passive: true });
 });
 </script>
 </body>
