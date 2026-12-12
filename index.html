@@ -64,7 +64,6 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Light blur so the couple photo remains clearly recognizable */
   filter: blur(5px) brightness(0.76);
   transform: scale(1.04);
   display: block;
@@ -79,7 +78,6 @@ body {
   max-width: 460px;
   height: 100vh;
   z-index: -1;
-  /* Soft dark wine veil so photo shows through while keeping white/gold text legible */
   background: linear-gradient(
     to bottom,
     rgba(24, 6, 14, 0.34) 0%,
@@ -557,8 +555,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin: 18px auto 0;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: 999px;
   background: var(--glass-card);
   backdrop-filter: blur(10px);
@@ -566,8 +565,9 @@ body {
 }
 
 .arrow {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid rgba(235, 211, 163, 0.38);
   background: transparent;
@@ -581,13 +581,15 @@ body {
 
 .dots {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
   align-items: center;
 }
 
 .dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border: 0;
   border-radius: 999px;
   background: rgba(235, 211, 163, 0.32);
@@ -596,7 +598,7 @@ body {
 }
 
 .dot.active {
-  width: 22px;
+  width: 18px;
   background: var(--champagne);
 }
 
@@ -798,7 +800,7 @@ footer p {
   </div>
 </section>
 
-<!-- FULL UNCROPPED PHOTO SLIDESHOW -->
+<!-- FULL UNCROPPED PHOTO SLIDESHOW (12 PHOTOS) -->
 <section class="gallery-wrapper">
   <div class="section" id="gallery">
     <span class="section-eyebrow">ಮಧುರ ನೆನಪುಗಳು</span>
@@ -857,6 +859,54 @@ footer p {
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 06</span>
             <div class="slide-caption">ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Vidya7.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 7">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 07</span>
+            <div class="slide-caption">ಹೃದಯದ ಮಧುರ ಮಾತುಗಳು</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Vidya8.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 8">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 08</span>
+            <div class="slide-caption">ಪ್ರೀತಿಯ ಮೊದಲ ಹೆಜ್ಜೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Vidya9.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 9">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 09</span>
+            <div class="slide-caption">ಹಿರಿಯರ ಆಶೀರ್ವಾದದ ನೆರಳು</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Vidya10.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 10">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 10</span>
+            <div class="slide-caption">ಕಣ್ಣಲ್ಲಿ ಕನಸುಗಳ ಸಂಭ್ರಮ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Vidya11.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 11">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 11</span>
+            <div class="slide-caption">ಮರೆಯಲಾಗದ ಮಧುರ ಕ್ಷಣ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Vidya12.JPG" alt="ವಿದ್ಯಾಶ್ರೀ ಮತ್ತು ಪ್ರಸಾದ್ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 12">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 12</span>
+            <div class="slide-caption">ಶಾಶ್ವತ ಪ್ರೀತಿಯ ಸಿಹಿ ನೆನಪು</div>
           </div>
         </div>
 
